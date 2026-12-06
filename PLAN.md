@@ -152,34 +152,42 @@ are inline in the entry of 2026-11-14.
 Done on 2026-12-06: the rules prompt's step 4 fixed by the owner's decision (hash
 `d9b3207d...`; the reference rows are `results/full_v16alias/`, null by the rule); an
 episode without an answer scores 0 (`Prediction.unsubmitted`); the FFI loader
-(`--product qlp`, QLP `sys_rm_flux`, QUALITY 0 only, cache `data/cache_ffi/`);
+(`--product qlp`, QLP `det_flux`, QUALITY 0 only, cache `data/cache_ffi/`; on the same
+stars the toolbox finds 62 percent of the planets against 74 on SPOC);
 `build --real` over several targets files with distinct null stars and
-`--exclude-sets`.
+`--exclude-sets`; the transit timing module `stargazer/timing.py` and notebook 9.
+
+The owner's decisions of 2026-12-06: `real_s90_s100_v1` replaces s92_v1 as the
+held-out set (AGENTS.md changed); RL run 2 uses `--reward penalised`; the W&B replay
+went and the live `--wandb-project` flag stays; the big-model pass on the held-out set
+runs all four models (Inkling, Nemotron 3 Ultra, Qwen3.5-397B, Kimi K2.6), about $745,
+with an explicit yes.
 
 Running at the end of the session, each writing a progress log:
 
-- `results/real_multi/resume_fetch.sh`: the 120 s light curves of the sector 100 hosts
-  and of the null stars of sectors 90 to 100 (`results/real_multi/progress*.log`). The
-  sector 99 host query hung on MAST and was stopped; sector 99 has null stars only.
-- `results/ffi_check/build_and_run.sh`: the sets `s98_real_spoc_v3` and
-  `s98_real_qlp_v1` (the same stars in the two products), their contexts, the scripted
-  and BLS baselines and a three-episode agent check on each.
-- `results/real_s90_s100_v1/build.sh`: the fresh held-out set `real_s90_s100_v1`
-  (about 200 confirmed planets on distinct stars, no star of any earlier set), its
-  masked context and the two free baselines. It starts when the null downloads end.
+- `results/real_multi/retry_nulls.sh`: MAST reset every download from about 12:00 UTC
+  on 2026-12-06. The script probes MAST every 20 minutes, then fetches the null stars
+  of sectors 96, 97, 99 and 100 (`results/real_multi/progress_null.log`). After twelve
+  hours it builds with the stars on disk. Then it starts
+  `results/real_s90_s100_v1/build.sh`: the held-out set, its masked context (Gaia
+  through MAST, so it also needs MAST up) and the scripted and BLS rows
+  (`results/real_s90_s100_v1/progress.log`, HELDOUT_BUILD_DONE at the end).
+- `results/real_s90_s100_v1/check.sh` and `results/train_rl2.sh` wait for
+  HELDOUT_BUILD_DONE: the three-episode checks of the five models, and rl2
+  (log `results/train_rl2_inkling_small_s98_v3_penalised.log`, log directory
+  `data/train/rl2_inkling_small_s98_v3_penalised`).
 
 First three steps of the next session:
 
-1. Read the three progress logs. Record in the LOGBOOK the SPOC-against-QLP numbers;
-   if the three-episode checks are clean, run Inkling-Small at seed 1 on both
-   comparison sets (about $5 each). Commit the new targets files.
-2. On `real_s90_s100_v1`: a three-episode check, then Inkling-Small with the rules
-   prompt at three seeds (about $30 a seed) against the scripted and BLS rows. This
-   set replaces s92_v1 as the held-out set for false alarms; AGENTS.md still names
-   s92_v1 and the owner decides the change.
-3. RL run 2: the owner decides the reward (`--reward penalised` was not triggered by
-   its rule on s92_v1, but rl1's false alarms rose on the other two sets) and the
-   training set; evaluate on `real_s90_s100_v1`.
+1. Read `results/real_s90_s100_v1/progress.log`. If the context step failed on MAST,
+   rerun it with the line in build.sh, then the baselines. Record the set's size and
+   the scripted and BLS rows in the LOGBOOK; commit `data/targets_s100_real.json`.
+2. Read the five three-episode checks trajectory by trajectory. If clean, run
+   Inkling-Small at three seeds (about $90), then the four big models at one seed
+   (the approved $745), with the model and renderer pairs of
+   `results/full_v14frozen/run_pass.sh`.
+3. Read rl2's first-step rollouts; at the end copy `record.json` and `metrics.jsonl`
+   under `results/train/` and evaluate the final checkpoint on the held-out set.
 
 Still open: the 2-minute TIC query returns exactly 13,000 rows for most sectors (a cap
 in the MAST query, not yet confirmed); the Gaia classes of the real hosts; TIC
