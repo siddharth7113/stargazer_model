@@ -9,6 +9,7 @@ Run::
 
     .venv/bin/python scripts/build_notebooks.py            # build and execute all
     .venv/bin/python scripts/build_notebooks.py --no-exec  # build only
+    .venv/bin/python scripts/build_notebooks.py --only 09_transit_timing
 
 A notebook uses the real episode set ``data/episodes/s98_v2`` if it is present and a
 synthetic light curve otherwise, so each one runs on a fresh clone.
@@ -1039,16 +1040,181 @@ print("reasoning:", record["pred"].get("reasoning"))
             ),
         ],
     ),
+    Notebook(
+        "09_transit_timing",
+        [
+            (
+                "markdown",
+                """
+# 9. Transit timing and forecasts
+
+The period search gives a candidate's period and epoch with no uncertainty. A
+candidate becomes a planet when a later observation sees its next transit at the
+predicted time, and the prediction is useful only with an error bar. A transit a year
+after the data can be hours away from a naive prediction, because the period error
+adds up once for each orbit.
+
+The module `stargazer.timing` measures the mid-time of each transit, fits a straight
+line through the mid-times, and carries the covariance of the line to any later
+transit. This notebook runs it on one episode with a planet of period 1.24 days that
+transits 29 times in two sectors.
+""",
+            ),
+            (
+                "code",
+                """
+from stargazer.tools import search_signals
+
+time, flux, truth = load_episode("ep_0052")
+candidate = search_signals(time, flux)["signals"][0]
+print({key: candidate[key] for key in ("period", "t0", "duration", "depth_ppm", "sde")})
+print("true period", round(truth["transit"]["period"], 5), "days")
+""",
+            ),
+            (
+                "markdown",
+                """
+## Mid-times
+
+`TransitTimer` takes the transit shape from one fit of the folded light curve
+(`fit_transit`, notebook 4). It then moves that fixed shape along each transit in
+turn and fits only the mid-time and the local baseline. A transit with fewer than
+three points on either side of its centre is left out, because a data gap on one side
+pulls the fitted centre towards the other.
+
+The error of each mid-time comes from the curvature of the fit and grows when the
+residuals scatter more than the noise. On synthetic transits these errors match the
+true scatter of the measured mid-times; the module docstring gives the test.
+""",
+            ),
+            (
+                "code",
+                """
+from stargazer.timing import LinearEphemeris, TransitTimer
+
+times = TransitTimer().measure(time, flux, candidate["period"], candidate["t0"], candidate["duration"])
+print("epoch  mid-time (days)  error (minutes)  points in transit")
+for entry in times:
+    print(f"{entry.epoch:5d}  {entry.time:15.5f}  {entry.error * 1440:15.1f}  {entry.n_points:17d}")
+""",
+            ),
+            (
+                "markdown",
+                """
+## The linear ephemeris
+
+A planet on a fixed orbit transits at $T_n = T_0 + n P$. A weighted least-squares fit
+of the mid-times against the transit number $n$ gives $T_0$ and $P$ with their
+errors and their covariance. The period error is much smaller than the width of the
+search's period grid, and it is the number a forecast needs. When the chi-square
+is above the degrees of freedom, the mid-times scatter more than their errors say;
+the fit then multiplies the covariance by the ratio of the two, so the forecast
+error includes the extra scatter.
+""",
+            ),
+            (
+                "code",
+                """
+ephemeris = LinearEphemeris.fit(times)
+print(f"period {ephemeris.period:.5f} ± {ephemeris.period_error:.5f} days")
+print(f"T0     {ephemeris.t0:.5f} ± {ephemeris.t0_error * 1440:.1f} minutes")
+print(f"chi-square {ephemeris.chi2:.1f} for {ephemeris.n_transits - 2} degrees of freedom")
+print(f"true period {truth['transit']['period']:.5f}, off by "
+      f"{abs(ephemeris.period - truth['transit']['period']) / ephemeris.period_error:.1f} sigma")
+""",
+            ),
+            (
+                "markdown",
+                """
+## Observed minus calculated
+
+The O-C diagram plots each measured mid-time minus the time the line predicts. For a
+planet alone on its orbit the points scatter about zero within their error bars. A
+second planet that pulls on the first moves its transits early and late in a
+pattern, a transit-timing variation. A chi-square far above the degrees of freedom
+is the first sign of one, or of red noise that the errors do not include.
+""",
+            ),
+            (
+                "code",
+                """
+epochs = [entry.epoch for entry in times]
+residuals = ephemeris.residuals(times) * 1440
+errors = [entry.error * 1440 for entry in times]
+plt.errorbar(epochs, residuals, yerr=errors, fmt="o", color="black", capsize=3)
+plt.axhline(0, color="gray", lw=1)
+plt.xlabel("transit number")
+plt.ylabel("observed minus calculated (minutes)")
+plt.title("O-C diagram")
+plt.show()
+""",
+            ),
+            (
+                "markdown",
+                """
+## A forecast for a later sector
+
+The error of a forecast transit $n$ is
+$\\sigma^2(T_n) = \\sigma_{T_0}^2 + n^2 \\sigma_P^2 + 2 n C_{T_0 P}$.
+Close to the data the epoch error dominates; far from it the period error, times
+the number of orbits, takes over and the error grows in a straight line. The cell
+forecasts the transits of a 27-day sector one year after the data and plots the
+error of every transit between.
+
+The times are in the episode's time base, days from the first point. An episode
+hides the absolute date of its light curve, so a real forecast uses a light curve
+with Barycentric TESS Julian Dates; the arithmetic is the same.
+""",
+            ),
+            (
+                "code",
+                """
+start = time.max() + 365.0
+windows = ephemeris.forecast(start, start + 27.0)
+for window in windows[:3]:
+    print(f"epoch {window['epoch']}: day {window['time']:.4f} ± {window['error'] * 24:.2f} hours")
+print(f"... {len(windows)} transits in the sector")
+
+future = range(0, windows[-1]["epoch"] + 1)
+plt.plot(list(future), [ephemeris.predict(epoch)[1] * 24 for epoch in future], color="black")
+plt.axvspan(epochs[0], epochs[-1], color="tab:blue", alpha=0.2, label="observed transits")
+plt.xlabel("transit number")
+plt.ylabel("one-sigma forecast error (hours)")
+plt.legend()
+plt.show()
+""",
+            ),
+            (
+                "markdown",
+                """
+## Preregistration
+
+A forecast written down before the next observation, with the code and the light
+curve fixed by their hashes, is a test the candidate can fail. If the next sector
+shows the transit inside the window at the predicted depth, the signal repeats on
+the same clock. If it does not, the candidate was noise, a blend, or a wrong period.
+Phase 6 of the plan writes such a forecast for every candidate that survives
+vetting.
+""",
+            ),
+        ],
+    ),
 ]
 
 
 def main() -> None:
-    """Build every notebook, executing unless ``--no-exec`` is given."""
+    """Build every notebook, or the ones named by ``--only``, executing unless ``--no-exec`` is given."""
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--no-exec", action="store_true", help="write the notebooks without running them")
+    parser.add_argument("--only", nargs="+", default=None, help="build only these notebooks, by name")
     args = parser.parse_args()
     OUT.mkdir(exist_ok=True)
-    for notebook in NOTEBOOKS:
+    chosen = [notebook for notebook in NOTEBOOKS if args.only is None or notebook.name in args.only]
+    if args.only and len(chosen) != len(args.only):
+        raise SystemExit(
+            f"unknown notebook among {args.only}; known: {[notebook.name for notebook in NOTEBOOKS]}"
+        )
+    for notebook in chosen:
         path = notebook.write(execute=not args.no_exec)
         print(f"wrote {path.relative_to(ROOT)}")
 

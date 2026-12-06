@@ -53,6 +53,8 @@ evaluate, Results
     Run a detector and write a provenance-carrying results file.
 score_episode, score_set
     The scoring rules, usable directly for RL rewards.
+TransitTimer, LinearEphemeris, TransitTime
+    Transit mid-times, a linear ephemeris with its errors, and forecasts.
 """
 
 __version__ = "0.1.0"
@@ -66,6 +68,7 @@ from stargazer.inject import TransitTruth, inject, make_truth, sample_truth
 from stargazer.score import score_episode, score_set
 from stargazer.scripted import ScriptedRulesDetector
 from stargazer.targets import load_targets, save_targets, select_targets
+from stargazer.timing import LinearEphemeris, TransitTime, TransitTimer
 from stargazer.types import Detector, Prediction
 
 __all__ = [
@@ -78,10 +81,13 @@ __all__ = [
     "LightCurve",
     "LightCurveCache",
     "LightCurveProduct",
+    "LinearEphemeris",
     "Prediction",
     "Results",
     "ScriptedRulesDetector",
     "ToolAgentDetector",
+    "TransitTime",
+    "TransitTimer",
     "TransitTruth",
     "evaluate",
     "inject",

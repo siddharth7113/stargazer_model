@@ -99,6 +99,7 @@ stargazer/
   inject.py      batman transit injection and the truth record
   episodes.py    EpisodeSet and BuildConfig
   score.py       scoring rules and set-level metrics
+  timing.py      TransitTimer and LinearEphemeris: transit mid-times and forecasts
   evaluate.py    evaluate and Results, with a worker pool
   baseline.py    BLSDetector
   scripted.py    ScriptedRulesDetector: the rules prompt's procedure as fixed code over the same tools

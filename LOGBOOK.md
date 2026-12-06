@@ -2785,3 +2785,39 @@ Reading.
 - The agent was not run on the comparison sets: the three-episode checks ran before
   the context and on the first flux, and the scripted detector measures the product
   difference without API cost.
+
+### Transit timing module (no API cost)
+
+`stargazer/timing.py` adds the arithmetic for the preregistered predictions of PLAN.md
+phase 6. `TransitTimer` fits the mid-time and the baseline of each transit with the
+shape of one `fit_transit` fit held fixed; a transit with fewer than three points on
+either side of its centre is left out. `LinearEphemeris` is a weighted least-squares
+line through the mid-times, with the covariance multiplied by the reduced chi-square
+when that is above one, and gives the forecast error
+σ²(Tₙ) = σ²(T₀) + n²σ²(P) + 2n·C(T₀, P). The agent has no new tool; the toolbox stays
+frozen.
+
+Check of the errors (`tests/test_timing.py`, 20 noise draws, a 3000 ppm transit every
+3 days, 1000 ppm white noise at 2 minutes, 180 transits): the measured mid-times minus
+the true ones, each divided by its reported error, have a standard deviation of 1.02.
+The reported error is 1.7 minutes and the scatter 1.8; the formula of Carter et al.
+(2008) gives 1.0 minute and is a lower limit, because it leaves out the error of the
+shape.
+
+On a real light curve with an injected planet (`s98_v2` ep_0052, period 1.24396 days,
+29 transits, SNR 104, notebook `examples/09_transit_timing.ipynb`): 27 transits are
+measured (two cut by gaps), errors 1.8 to 3.0 minutes, chi-square 47.7 for 25 degrees
+of freedom (red noise of the star, absorbed by the scaling), period 1.24395 ± 0.00003
+days, 0.2 sigma from the truth. The forecast error one year after the data is 0.20
+hours. Episode ep_0197 was the first choice for the notebook and was dropped: its host
+is an eclipsing binary with 50 percent eclipses every 1.007 days, which the search
+returns before the planet.
+
+Command: `.venv/bin/python scripts/build_notebooks.py --only 09_transit_timing` (the
+new `--only` option builds the named notebooks and leaves the others as they are).
+
+Reading. The forecast arithmetic is ready; the PLAN.md box for preregistered
+predictions stays open until a forecast is written for a real candidate with frozen
+code and hashes. Episode times are relative to the first point; a real forecast adds
+the `t_offset` of the truth or reads Barycentric TESS Julian Dates from the light
+curve directly.

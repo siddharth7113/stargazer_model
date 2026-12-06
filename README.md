@@ -152,7 +152,10 @@ The `examples/` directory holds notebooks for a human reader, one for each part 
 the toolbox, with a plot for each result. They are built and executed by
 `scripts/build_notebooks.py`, so a change to a tool is a change there. Each notebook
 runs on the real episode set if `data/episodes/s98_v2` is present and on a synthetic
-light curve otherwise. Install the `notebooks` extra to run them.
+light curve otherwise. Install the `notebooks` extra to run them. Notebook 9 covers
+transit timing (`stargazer.timing`): the mid-time of each transit, the linear
+ephemeris and a forecast with its error. The agent has no timing tool; the discovery
+phase of PLAN.md uses the module to write forecasts before the next observation.
 
 ## Results
 
