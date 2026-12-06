@@ -137,108 +137,54 @@ curve as three arrays, so each survey needs only a loader and a target list.
 - [ ] Independent re-analysis of each survivor from the public data with a different model
 - [ ] Submit as community TOIs on ExoFOP; request follow-up where warranted
 
-## Handoff: state on 2026-11-01
+## Handoff: state on 2026-12-06
 
-Read LOGBOOK.md first; it has every number and the command that produced it.
+Read LOGBOOK.md first, from 2026-11-14 on; it has every number and its command.
 
-The session of 2026-11-01, in order. The parity sentence went into the rules prompt
-(step 3: two or more events of one parity are still a period; the decision rule
-accepts `insufficient_data` in that case, which the first three-episode check showed
-was needed). Measured with three seeds on s98_v3, one on s92_v1 and one on
-s98_real_v2 (`results/full_v15parity/`, $46): null on the injected sets by the rule
-of 2026-10-25 (completeness up 0.4 on s98_v3 inside the seed spread, down 0.8 on
-s92_v1), and on the real set the false alarm gone and completeness 71.4 to 74.3
-percent, TOI-2184.01 and TOI-220.01 found and the host of TOI-1338 declined from the
-tools alone. The sentence stays because the old one was false; the reference rows for
-the frozen toolbox with the current prompt are the `full_v15parity` runs on all
-three sets (LOGBOOK 2026-11-01). The prompt hash is `a475afde...`; every earlier rules
-run carries `265fd9ab...`.
+The owner returned on 2026-12-06 after three weeks. Tinker credits are over $3,000 and
+expire within weeks; the owner asked to finish the project and to push when
+appropriate. An independent audit (a Claude Fable 5 agent, LOGBOOK 2026-12-06) found
+the numbers honest and the sets not independent: s92_v1's false alarms set the edge
+margin, 35 of the 40 null episodes of s98_real_v2 are s98_v3 hosts, the nulls of every
+set repeat stars, and the best case of BLS on s92_v1 was understated. The corrections
+are inline in the entry of 2026-11-14.
 
-The eclipsing-binary refill no longer waits on Strasbourg. The TESS catalogue is
-committed as a CSV from MAST under `data/catalogues/` and `stargazer context
---eclipsing-binaries PATH` reads it; `--vizier-server vizier.cfa.harvard.edu` routes
-the Vizier queries to the Harvard mirror, which answered the small catalogues in a
-second and then timed out on two refill attempts, so the Gaia classes of the real
-hosts are still empty; a masked set no longer downloads the TOI list. Two defects
-fixed on the way: the eclipse epoch of both catalogue copies is BTJD and was stored as
-BJD (never exercised, no context had an entry); and nine of the 35 real planets sit in
-the eclipsing-binary catalogue at their own period, so the masked writer now leaves
-out an entry at the hidden planet's period and counts it in the source record. The
-small model with the rules prompt never calls `ephemeris_match`, so the leak measured
-zero on it (`agent_..._ebfilled.json`, identical numbers); it would act on a model that
-calls the tool. The run on the masked refill is `agent_..._ebmasked.json` in
-`results/s98_real_v2/`: 77.1 percent at no false alarm, one episode different from
-the parity run, the seed's noise. The set's hash is now `6ba662d9...` and that run is
-its reference row.
+Done on 2026-12-06: the rules prompt's step 4 fixed by the owner's decision (hash
+`d9b3207d...`; the reference rows are `results/full_v16alias/`, null by the rule); an
+episode without an answer scores 0 (`Prediction.unsubmitted`); the FFI loader
+(`--product qlp`, QLP `sys_rm_flux`, QUALITY 0 only, cache `data/cache_ffi/`);
+`build --real` over several targets files with distinct null stars and
+`--exclude-sets`.
 
-Phase 5 reading, done against the installed cookbook 0.5.7 and tinker 0.33.1. An
-environment implements `initial_observation` and `step`, which returns a
-`StepResult` with the reward, and `EnvGroupBuilder.make_envs` builds a group;
-`tinker_cookbook.tool_use.build_agent_tool_env` wraps a list of `Tool` objects and a
-`reward_fn` over the message history into such an environment, parses responses with
-the renderer and takes the tool declarations from
-`renderer.create_conversation_prefix_with_tools`, which is the format the backend
-already uses. `rl.train.Config` takes `model_name`, `learning_rate`, `lora_rank`,
-`max_tokens`, `renderer_name` and a `dataset_builder` whose batches are groups of
-environments; the recipe to copy is `recipes/search_tool/`; the rollout preset for
-Inkling models is `agentic` (10 turns, 30 tool calls). No installed file says which
-models train: `ServiceClient.get_server_capabilities()` returns `trainable` for each
-model, and that call is the first step. `get_lr` is calibrated for Qwen only; the
-weights README suggests LoRA learning rates near 5e-4.
+Running at the end of the session, each writing a progress log:
 
-Phase 5 steps 1 to 3 are done the same day (LOGBOOK 2026-11-01): every sampling
-model trains; the environment is `stargazer/environment.py` with `stargazer train`
-(nine offline tests with a stub model; the detector's caps set on the runner and the
-environment through an explicit `RolloutConfig`, because the cookbook's Inkling
-preset cut rollouts at 10 turns unscored; a run stops on the first failed rollout;
-`record.json` with the sets by hash; a run with `--save-every 0` discards its final
-checkpoint). The cost test: a step of 8 groups of 4 on Inkling-Small is about 90
-seconds and about a dollar. The group-signal measurement under the right caps
-(`results/train/group_signal2_*`): at temperature 1.0 and group 4 no group of the
-eight stars is mixed; group 8 and 16 add mixed groups on a planet and on the null
-stars; temperature 1.3 is the lever that reaches a hard planet (found in 1 of 4
-rollouts), at 6 percent false alarms and entropy 0.48. The owner's standing rule
-since 2026-11-01: small-model runs need no ask; say so before a big-model run. The
-Tinker free checkpoint store held five final checkpoints (about 170 GB) and refused
-a sixth training client; it is empty now.
-
-Nothing is running.
+- `results/real_multi/resume_fetch.sh`: the 120 s light curves of the sector 100 hosts
+  and of the null stars of sectors 90 to 100 (`results/real_multi/progress*.log`). The
+  sector 99 host query hung on MAST and was stopped; sector 99 has null stars only.
+- `results/ffi_check/build_and_run.sh`: the sets `s98_real_spoc_v3` and
+  `s98_real_qlp_v1` (the same stars in the two products), their contexts, the scripted
+  and BLS baselines and a three-episode agent check on each.
+- `results/real_s90_s100_v1/build.sh`: the fresh held-out set `real_s90_s100_v1`
+  (about 200 confirmed planets on distinct stars, no star of any earlier set), its
+  masked context and the two free baselines. It starts when the null downloads end.
 
 First three steps of the next session:
 
-1. Checkpoints, decided with the owner on 2026-11-01: the real runs keep a
-   checkpoint every 10 steps and the final one (`--save-every 10`) on the free
-   store (100 GB, 100 checkpoints; the console shows the use). A checkpoint is 25 GB
-   of training state and 8 GB of sampler weights, so `CheckpointPruner` runs beside
-   the loop and deletes the training state of every checkpoint but the newest; a
-   50-step run then holds about 67 GB. Paid storage ($0.10 per GB a month) is the
-   fallback for a run past ten checkpoints. Check the console's use before a run.
-2. Reward shaping, decided on 2026-11-01 (Phase 5 box above): the plain score for
-   the first run, `--reward score`; `--reward penalised` (`PenalisedEpisodeReward`,
-   a false alarm pays -1) ready for the switch rule written in the box.
-3. The first real run, agreed for 2026-11-02 (the owner's words on 2026-11-01: "we
-   can do it tomorrow"). Check the console's checkpoint store is empty, then:
+1. Read the three progress logs. Record in the LOGBOOK the SPOC-against-QLP numbers;
+   if the three-episode checks are clean, run Inkling-Small at seed 1 on both
+   comparison sets (about $5 each). Commit the new targets files.
+2. On `real_s90_s100_v1`: a three-episode check, then Inkling-Small with the rules
+   prompt at three seeds (about $30 a seed) against the scripted and BLS rows. This
+   set replaces s92_v1 as the held-out set for false alarms; AGENTS.md still names
+   s92_v1 and the owner decides the change.
+3. RL run 2: the owner decides the reward (`--reward penalised` was not triggered by
+   its rule on s92_v1, but rl1's false alarms rose on the other two sets) and the
+   training set; evaluate on `real_s90_s100_v1`.
 
-   ```bash
-   stargazer train --episodes data/episodes/s98_v3 --test-episodes data/episodes/s92_v1 \
-       --model thinkingmachines/Inkling-Small --renderer tml_v0 --prompt rules --reward score \
-       --batch-size 8 --group-size 8 --temperature 1.2 --learning-rate 5e-5 \
-       --steps 30 --eval-every 10 --save-every 10 --seed 0 \
-       --log-path data/train/rl1_inkling_small_s98_v3
-   ```
-
-   About $3 and 6 minutes a step, so about $90 and three hours for 30 steps; the
-   pruner keeps the store under 100 GB. Write the run script under `results/` first,
-   as for every run, and read the first step's rollout export trajectory by
-   trajectory before letting it go on. Then evaluate the final checkpoint through
-   `stargazer agent --backend tinker --model-path tinker://...` on s92_v1 and
-   s98_real_v2 at seed 1, against the `full_v15parity` rows, and copy `record.json`
-   and `metrics.jsonl` under `results/train/`.
-
-Still open from before: the `variable` stop on active hosts (Phase 5, above); the
-Gaia classes of the 43 real hosts (rerun the refill with `--vizier-server` when a
-mirror holds, or without it when Strasbourg answers); the Full Frame Image loader;
-TIC 55270064's neighbour at 6.7 arcseconds; the small committed episode set for tests.
+Still open: the 2-minute TIC query returns exactly 13,000 rows for most sectors (a cap
+in the MAST query, not yet confirmed); the Gaia classes of the real hosts; TIC
+55270064's neighbour at 6.7 arcseconds; the small committed episode set for tests;
+whether to keep `stargazer track` (the replay of finished runs into W&B).
 
 ## Open questions
 
