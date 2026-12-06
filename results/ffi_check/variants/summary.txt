@@ -1,0 +1,4 @@
+sys_q0 episodes 80 planets 36 nulls 44 FA 2.3 comp 47.2 mean 0.781
+det_q0 episodes 78 planets 34 nulls 44 FA 4.5 comp 61.8 mean 0.840
+sys_default episodes 79 planets 36 nulls 43 FA 25.6 comp 25.0 mean 0.532
+det_default episodes 79 planets 36 nulls 43 FA 11.6 comp 22.2 mean 0.582

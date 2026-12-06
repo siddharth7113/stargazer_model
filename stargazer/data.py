@@ -21,7 +21,7 @@ References
    doi:10.3847/2515-5172/abca2e
 .. [3] Kunimoto, M., Tey, E., Fong, W., Hesse, K., & Shporer, A. (2022). QLP data
    release notes 002: improved detrending algorithm. RNAAS 6(11), 235.
-   arXiv:2211.04387 (the source of ``sys_rm_flux``, sector 56 on)
+   arXiv:2211.04387 (the detrending of ``det_flux`` from sector 56 on)
 .. [4] QLP data release notes 004: TESS-Gaia Light Curve photometry implementation
    (2026). arXiv:2603.22236 (the photometry of sector 94 on, and quality bit 30)
 """
@@ -85,9 +85,7 @@ class LightCurveProduct:
     author : str
         The pipeline's name in the MAST archive, for example ``SPOC`` or ``QLP``.
     flux_column : str
-        The column read as the flux. Each product uses the flux with the
-        instrumental systematics removed and the stellar variability kept, so the
-        toolbox does its own detrending on every product in the same way.
+        The column read as the flux.
     quality_bitmask : str or int
         The cadences to drop, in the form :mod:`lightkurve` takes: a named mask or
         an integer whose set bits drop a cadence.
@@ -102,8 +100,18 @@ class LightCurveProduct:
     scattered-light flags (bit 30 from sector 94 and bit 12) and its own low-precision
     flag (bit 31). On TIC 4070275 in sector 98 the flagged cadences have 3.4 times the
     robust scatter of the clean ones. The QLP product keeps only cadences with
-    QUALITY 0, the integer mask ``2**31 - 1``. Its flux, ``sys_rm_flux``, exists from
-    sector 56 on.
+    QUALITY 0, the integer mask ``2**31 - 1``, and reads ``det_flux``, QLP's flux
+    detrended with splines and the spacecraft quaternions [3]_, from sector 56 on.
+
+    The choice was measured on 2026-12-06 with the scripted detector on the stars
+    of s98_real_spoc_v3 (``results/ffi_check/qlp_variants.py``). The SPOC 2-minute
+    light curves of the same stars give 74.3 percent completeness at 2.3 percent
+    false alarms. QLP ``sys_rm_flux`` (systematics removed, stellar variability
+    kept, the counterpart of PDCSAP) gives 47.2 percent: its red noise makes
+    ``secondary_eclipse`` read dips at other phases on real planets. ``det_flux``
+    gives 61.8 percent at 4.5 percent, and its detrending removes three shallow
+    planets (TOI-480.01 at 334 ppm among them). The lightkurve default mask keeps
+    the scattered-light cadences and gives 25 percent or less.
     """
 
     name: str
@@ -129,7 +137,7 @@ PRODUCTS: dict[str, LightCurveProduct] = {
     product.name: product
     for product in (
         LightCurveProduct("spoc", "SPOC", "pdcsap_flux", "default", 120.0, ""),
-        LightCurveProduct("qlp", "QLP", "sys_rm_flux", 2**31 - 1, None, "_qlp"),
+        LightCurveProduct("qlp", "QLP", "det_flux", 2**31 - 1, None, "_qlp_det"),
     )
 }
 """The light curve products by name. ``spoc`` is the 2-minute product of every set

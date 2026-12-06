@@ -2722,3 +2722,66 @@ Reading.
   at 14.61 days, the same star rl1 submitted.
 - The rows of `full_v16alias` are the reference rows for the current prompt on these
   three sets.
+
+**The FFI product against the 2-minute product, on the same stars.**
+`results/ffi_check/fetch.sh` fetched the QLP light curves of the 43 confirmed hosts of
+`data/targets_s98_real.json` and of the stars of `data/targets_s98_v3.json` (no
+failures); `build_and_run.sh` built two real-planet sets from the same targets, seed 1,
+the 38 null stars cached in both products each once: `s98_real_spoc_v3` (SPOC 120 s)
+and `s98_real_qlp_v1` (QLP 200 s, `sys_rm_flux`, QUALITY 0). Their contexts failed at
+first (14 null stars are not in the reused s98_real_v2 context, and Strasbourg returns
+404) and were written by `context_retry.sh` through the Harvard mirror; the final hashes
+are `26a73485...` and `21bc922c...`. The scripted detector and BLS ran on the final sets
+(no API cost). The SPOC set has 79 episodes (35 planets with a transit in the data)
+and the QLP set 80 (36): one planet's ephemeris check differs between the products.
+
+| set | detector | false alarm | completeness | mean score |
+|---|---|---|---|---|
+| s98_real_spoc_v3 | scripted rules | 2.3% | 74.3% | 0.873 |
+| s98_real_spoc_v3 | BLS, best at 2.5% or less (SDE 14.7) | 2.3% | 65.7% | 0.835 |
+| s98_real_qlp_v1 | scripted rules | 2.3% | 47.2% | 0.781 |
+| s98_real_qlp_v1 | BLS, best at 2.5% or less (SDE 15.3) | 2.3% | 38.9% | 0.713 |
+
+Why QLP loses a third of the planets, read trajectory by trajectory. QUALITY 0 keeps
+28 to 30 days of the 52-day sector against 33 to 42 for SPOC, so a few transits go, but
+the planets keep most of theirs (TIC 43647325: 13 to 10). The flags fall at the same
+rate in transit and out of transit on five planets (raw QLP files, 2026-12-06), so QLP
+does not flag the transits themselves. Two causes act: on six planets
+`secondary_eclipse` reads `dip_at_other_phase` in QLP and `no_secondary` in SPOC, with
+every other check passed, so the procedure rejects the true period and submits one
+event; the QLP light curve has more red noise. And on two planets upward spikes that
+QUALITY 0 keeps raise the flux range above 5 percent, which sends the procedure to the
+0.3-day window of an active star and loses a 3-day planet (TIC 43647325: range 2.7
+percent in SPOC, 5.1 in QLP).
+
+**The QLP flux, measured** (`results/ffi_check/qlp_variants.py`, the same stars, sets
+without context for every variant, the scripted detector, no API cost; results in
+`results/ffi_check/variants/`):
+
+| QLP flux, quality mask | episodes | planets | false alarm | completeness | mean score |
+|---|---|---|---|---|---|
+| `sys_rm_flux`, QUALITY 0 | 80 | 36 | 2.3% | 47.2% | 0.781 |
+| `det_flux`, QUALITY 0 | 78 | 34 | 4.5% | 61.8% | 0.840 |
+| `sys_rm_flux`, lightkurve default | 79 | 36 | 25.6% | 25.0% | 0.532 |
+| `det_flux`, lightkurve default | 79 | 36 | 11.6% | 22.2% | 0.582 |
+
+`det_flux` is QLP's own detrending with splines and the spacecraft quaternions. It finds
+19 planets at the exact period against 17 for `sys_rm_flux` and 25 for SPOC (18 in
+common with SPOC). Its two false alarms are TIC 260128333, the eclipsing binary that
+hosts TOI-1338 (no transit of the planet in the data, so a null), and one single event.
+Its cost: the ephemeris check no longer sees three shallow planets (TOI-480.01 at 334
+ppm, TOI-2449.01, TOI-540.01), so they leave the set; counted as misses, `det_flux`
+finds 58.3 percent. The default mask keeps the scattered-light cadences and fails.
+
+Reading.
+
+- The QLP product reads `det_flux` with QUALITY 0 from this date (cache suffix
+  `_qlp_det`, so no file of the first choice is read as the second). The set
+  `s98_real_qlp_v1` stays as the record of `sys_rm_flux`; its config says so.
+- The toolbox does not transfer to FFI light curves at full strength: 62 percent
+  against 74 on the same planets. Its limits were set on SPOC 2-minute data. A
+  discovery run on FFI stars finds fewer planets than the benchmark rows suggest, at a
+  false-alarm rate that these 44 nulls measure only to about 4 percent.
+- The agent was not run on the comparison sets: the three-episode checks ran before
+  the context and on the first flux, and the scripted detector measures the product
+  difference without API cost.

@@ -1,0 +1,2006 @@
+{
+ "config": {
+  "bin_minutes": 10.0,
+  "detrend_window_days": 0.75,
+  "durations_days": [
+   0.03,
+   0.05,
+   0.08,
+   0.12,
+   0.18,
+   0.25
+  ],
+  "epoch_frac": 0.5,
+  "errors": [],
+  "frequency_factor": 2.0,
+  "max_period_frac_of_span": 0.5,
+  "min_period_days": 0.5,
+  "n_requested": 80,
+  "period_rtol": 0.01,
+  "sde_threshold": 7.0,
+  "single_event_credit": 0.5,
+  "wall_seconds": 38.8,
+  "workers": 8
+ },
+ "created": "2026-12-06T10:50:50+00:00",
+ "episode_set": "data/episodes/s98_real_qlp_v1",
+ "episode_set_hash": "21bc922ca20748bf41e703cecbaf89a78cd944a58e4d9abbb45b4619025d348f",
+ "episodes": {
+  "ep_0000": {
+   "pred": {
+    "depth": 0.021697700481221875,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 83929,
+    "n_points_binned": 4273,
+    "period": 24.58660521424666,
+    "sde": 10.243557413354063,
+    "seconds": 6.65,
+    "t0": 12.153814904996334
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": false,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "wrong_period",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0001": {
+   "pred": {
+    "depth": 0.0044210925173859975,
+    "detected": true,
+    "duration": 0.12,
+    "n_periods": 83282,
+    "n_points_binned": 4441,
+    "period": 3.855463506741442,
+    "sde": 18.715525418856053,
+    "seconds": 4.23,
+    "t0": 0.2123148606057172
+   },
+   "score": {
+    "alias": 1.0,
+    "depth_ok": false,
+    "detected": true,
+    "epoch_ok": true,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "hit",
+    "period_credit": 1.0,
+    "score": 1.0
+   }
+  },
+  "ep_0002": {
+   "pred": {
+    "depth": 0.004076038437233493,
+    "detected": true,
+    "duration": 0.12,
+    "n_periods": 84029,
+    "n_points_binned": 4312,
+    "period": 22.64684198772077,
+    "sde": 12.421640324214355,
+    "seconds": 6.54,
+    "t0": 0.8603148660896672
+   },
+   "score": {
+    "alias": 1.0,
+    "depth_ok": false,
+    "detected": true,
+    "epoch_ok": true,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "hit",
+    "period_credit": 1.0,
+    "score": 1.0
+   }
+  },
+  "ep_0003": {
+   "pred": {
+    "depth": 0.0030678893296456114,
+    "detected": true,
+    "duration": 0.12,
+    "n_periods": 83484,
+    "n_points_binned": 4374,
+    "period": 3.288380709487739,
+    "sde": 20.346034654958213,
+    "seconds": 6.29,
+    "t0": 2.7158579604561166
+   },
+   "score": {
+    "alias": 1.0,
+    "depth_ok": false,
+    "detected": true,
+    "epoch_ok": true,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "hit",
+    "period_credit": 1.0,
+    "score": 1.0
+   }
+  },
+  "ep_0004": {
+   "pred": {
+    "depth": 0.0041073988505471015,
+    "detected": true,
+    "duration": 0.12,
+    "n_periods": 83690,
+    "n_points_binned": 4385,
+    "period": 2.848480641134918,
+    "sde": 17.3588034066638,
+    "seconds": 4.18,
+    "t0": 1.3834721856043235
+   },
+   "score": {
+    "alias": 1.0,
+    "depth_ok": true,
+    "detected": true,
+    "epoch_ok": true,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "hit",
+    "period_credit": 1.0,
+    "score": 1.0
+   }
+  },
+  "ep_0005": {
+   "pred": {
+    "depth": 0.009649240222890735,
+    "detected": true,
+    "duration": 0.12,
+    "n_periods": 84048,
+    "n_points_binned": 4243,
+    "period": 3.1618189815658284,
+    "sde": 16.501069071733113,
+    "seconds": 4.05,
+    "t0": 2.6903148887889876
+   },
+   "score": {
+    "alias": 1.0,
+    "depth_ok": true,
+    "detected": true,
+    "epoch_ok": true,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "hit",
+    "period_credit": 1.0,
+    "score": 1.0
+   }
+  },
+  "ep_0006": {
+   "pred": {
+    "depth": 0.0023259248730959415,
+    "detected": true,
+    "duration": 0.18,
+    "n_periods": 84340,
+    "n_points_binned": 4351,
+    "period": 23.50746570414518,
+    "sde": 10.373236203117255,
+    "seconds": 6.52,
+    "t0": 13.343314916841592
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": false,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "wrong_period",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0007": {
+   "pred": {
+    "depth": 0.0002905990365717932,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 83807,
+    "n_points_binned": 4359,
+    "period": 14.520643838576532,
+    "sde": 10.554014463231754,
+    "seconds": 4.37,
+    "t0": 6.955972201771047
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0008": {
+   "pred": {
+    "depth": 0.0030468185288897087,
+    "detected": true,
+    "duration": 0.18,
+    "n_periods": 83540,
+    "n_points_binned": 4432,
+    "period": 10.617616410957288,
+    "sde": 13.795673140149187,
+    "seconds": 2.74,
+    "t0": 9.539314919284346
+   },
+   "score": {
+    "alias": 1.0,
+    "depth_ok": false,
+    "detected": true,
+    "epoch_ok": true,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "hit",
+    "period_credit": 1.0,
+    "score": 1.0
+   }
+  },
+  "ep_0009": {
+   "pred": {
+    "depth": 0.0021208996874176756,
+    "detected": true,
+    "duration": 0.18,
+    "n_periods": 84274,
+    "n_points_binned": 4541,
+    "period": 3.840499496320616,
+    "sde": 10.571719037143874,
+    "seconds": 2.79,
+    "t0": 2.6603148210968124
+   },
+   "score": {
+    "alias": 1.0,
+    "depth_ok": true,
+    "detected": true,
+    "epoch_ok": true,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "hit",
+    "period_credit": 1.0,
+    "score": 1.0
+   }
+  },
+  "ep_0010": {
+   "pred": {
+    "depth": 0.002385581478474804,
+    "detected": true,
+    "duration": 0.18,
+    "n_periods": 84183,
+    "n_points_binned": 4542,
+    "period": 23.757703964682012,
+    "sde": 8.926091921095352,
+    "seconds": 3.35,
+    "t0": 8.516314921604314
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": false,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "wrong_period",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0011": {
+   "pred": {
+    "depth": 0.004305874989608141,
+    "detected": true,
+    "duration": 0.12,
+    "n_periods": 83554,
+    "n_points_binned": 4679,
+    "period": 4.763347287261868,
+    "sde": 21.895091589812615,
+    "seconds": 3.15,
+    "t0": 3.785314839049935
+   },
+   "score": {
+    "alias": 1.0,
+    "depth_ok": false,
+    "detected": true,
+    "epoch_ok": true,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "hit",
+    "period_credit": 1.0,
+    "score": 1.0
+   }
+  },
+  "ep_0012": {
+   "pred": {
+    "depth": 0.003501378722221546,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 83653,
+    "n_points_binned": 4481,
+    "period": 21.458827764990694,
+    "sde": 7.385215434906453,
+    "seconds": 2.82,
+    "t0": 14.037814873418375
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": false,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "wrong_period",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0013": {
+   "pred": {
+    "depth": 0.011309265486191742,
+    "detected": true,
+    "duration": 0.12,
+    "n_periods": 83836,
+    "n_points_binned": 4279,
+    "period": 4.411986399880791,
+    "sde": 20.25877794811158,
+    "seconds": 4.68,
+    "t0": 0.10131481895662
+   },
+   "score": {
+    "alias": 1.0,
+    "depth_ok": true,
+    "detected": true,
+    "epoch_ok": true,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "hit",
+    "period_credit": 1.0,
+    "score": 1.0
+   }
+  },
+  "ep_0014": {
+   "pred": {
+    "depth": 0.0006556423678293361,
+    "detected": true,
+    "duration": 0.081,
+    "n_periods": 83922,
+    "n_points_binned": 4317,
+    "period": 10.693604085592696,
+    "sde": 15.381281925739605,
+    "seconds": 2.85,
+    "t0": 3.8588148305006853
+   },
+   "score": {
+    "alias": 1.0,
+    "depth_ok": true,
+    "detected": true,
+    "epoch_ok": true,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "hit",
+    "period_credit": 1.0,
+    "score": 1.0
+   }
+  },
+  "ep_0015": {
+   "pred": {
+    "depth": 0.0009966883796468453,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 84394,
+    "n_points_binned": 4421,
+    "period": 22.02355276465927,
+    "sde": 9.83108900982988,
+    "seconds": 4.3,
+    "t0": 14.628814826474958
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": false,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "wrong_period",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0016": {
+   "pred": {
+    "depth": 0.0006494195042805583,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 83833,
+    "n_points_binned": 4221,
+    "period": 6.90839991335842,
+    "sde": 12.80228121515296,
+    "seconds": 4.22,
+    "t0": 2.9378148283758017
+   },
+   "score": {
+    "alias": 1.0,
+    "depth_ok": false,
+    "detected": true,
+    "epoch_ok": true,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "hit",
+    "period_credit": 1.0,
+    "score": 1.0
+   }
+  },
+  "ep_0017": {
+   "pred": {
+    "depth": 0.0021721153891404634,
+    "detected": true,
+    "duration": 0.18,
+    "n_periods": 83140,
+    "n_points_binned": 4137,
+    "period": 4.229125392575441,
+    "sde": 18.182476377523606,
+    "seconds": 2.66,
+    "t0": 3.3173147928859543
+   },
+   "score": {
+    "alias": 1.0,
+    "depth_ok": false,
+    "detected": true,
+    "epoch_ok": true,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "hit",
+    "period_credit": 1.0,
+    "score": 1.0
+   }
+  },
+  "ep_0018": {
+   "pred": {
+    "depth": 0.0014699787552157257,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 83982,
+    "n_points_binned": 4273,
+    "period": 19.42823488502264,
+    "sde": 8.37217738328676,
+    "seconds": 3.6,
+    "t0": 14.734972196306462
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": false,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "wrong_period",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0019": {
+   "pred": {
+    "depth": 0.007948000262752183,
+    "detected": true,
+    "duration": 0.12,
+    "n_periods": 83557,
+    "n_points_binned": 4431,
+    "period": 14.568212376613586,
+    "sde": 10.445814612785844,
+    "seconds": 4.94,
+    "t0": 7.5473148881426395
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": false,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "wrong_period",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0020": {
+   "pred": {
+    "depth": 0.0009391045567585243,
+    "detected": true,
+    "duration": 0.12,
+    "n_periods": 84188,
+    "n_points_binned": 4344,
+    "period": 19.100496036313526,
+    "sde": 9.542138923991804,
+    "seconds": 4.76,
+    "t0": 17.270314859931176
+   },
+   "score": {
+    "alias": 1.0,
+    "depth_ok": false,
+    "detected": true,
+    "epoch_ok": true,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "hit",
+    "period_credit": 1.0,
+    "score": 1.0
+   }
+  },
+  "ep_0021": {
+   "pred": {
+    "depth": 0.0007745130173870179,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 83695,
+    "n_points_binned": 4344,
+    "period": 21.01136778428079,
+    "sde": 10.95620966996255,
+    "seconds": 2.97,
+    "t0": 0.47181482140861775
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": true,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "wrong_period",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0022": {
+   "pred": {
+    "depth": 0.007335281707512321,
+    "detected": false,
+    "duration": 0.051000000000000004,
+    "n_periods": 84256,
+    "n_points_binned": 4361,
+    "period": 4.80944613743758,
+    "sde": 6.043118701769389,
+    "seconds": 2.83,
+    "t0": 2.889814924339468
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": false,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "miss",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0023": {
+   "pred": {
+    "depth": 0.0009250189888257642,
+    "detected": true,
+    "duration": 0.12,
+    "n_periods": 83227,
+    "n_points_binned": 4567,
+    "period": 15.622667595764934,
+    "sde": 11.375868489790172,
+    "seconds": 3.16,
+    "t0": 6.72047217106696
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": false,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "wrong_period",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0024": {
+   "pred": {
+    "depth": 0.0026777468429310834,
+    "detected": true,
+    "duration": 0.18,
+    "n_periods": 83812,
+    "n_points_binned": 4210,
+    "period": 10.583227940002825,
+    "sde": 13.034303933377851,
+    "seconds": 4.92,
+    "t0": 10.016314842507075
+   },
+   "score": {
+    "alias": 1.0,
+    "depth_ok": false,
+    "detected": true,
+    "epoch_ok": true,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "hit",
+    "period_credit": 1.0,
+    "score": 1.0
+   }
+  },
+  "ep_0025": {
+   "pred": {
+    "depth": 0.006693176017756817,
+    "detected": true,
+    "duration": 0.051000000000000004,
+    "n_periods": 84630,
+    "n_points_binned": 4400,
+    "period": 4.153860166967144,
+    "sde": 24.61424802569453,
+    "seconds": 3.85,
+    "t0": 1.6995
+   },
+   "score": {
+    "alias": 1.0,
+    "depth_ok": true,
+    "detected": true,
+    "epoch_ok": true,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "hit",
+    "period_credit": 1.0,
+    "score": 1.0
+   }
+  },
+  "ep_0026": {
+   "pred": {
+    "depth": 0.00046846996029088756,
+    "detected": false,
+    "duration": 0.03,
+    "n_periods": 84038,
+    "n_points_binned": 4335,
+    "period": 3.81570504810255,
+    "sde": 6.891856729229888,
+    "seconds": 4.2,
+    "t0": 2.2973148458752384
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": false,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "miss",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0027": {
+   "pred": {
+    "depth": 0.047259136106824313,
+    "detected": true,
+    "duration": 0.18,
+    "n_periods": 84003,
+    "n_points_binned": 4323,
+    "period": 14.607318293845205,
+    "sde": 18.517211406528148,
+    "seconds": 2.57,
+    "t0": 0.4313148372071471
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0028": {
+   "pred": {
+    "depth": 0.0002297403640283065,
+    "detected": false,
+    "duration": 0.249,
+    "n_periods": 84004,
+    "n_points_binned": 4361,
+    "period": 0.8456310865286887,
+    "sde": 3.7016394300692377,
+    "seconds": 2.7,
+    "t0": 0.15381484952109895
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": false,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "miss",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0029": {
+   "pred": {
+    "depth": 0.002515790374889905,
+    "detected": true,
+    "duration": 0.18,
+    "n_periods": 83950,
+    "n_points_binned": 4204,
+    "period": 5.860733593696264,
+    "sde": 17.90062400179616,
+    "seconds": 4.87,
+    "t0": 2.093314816921322
+   },
+   "score": {
+    "alias": 1.0,
+    "depth_ok": false,
+    "detected": true,
+    "epoch_ok": true,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "hit",
+    "period_credit": 1.0,
+    "score": 1.0
+   }
+  },
+  "ep_0030": {
+   "pred": {
+    "depth": 0.00020409308454531506,
+    "detected": false,
+    "duration": 0.051000000000000004,
+    "n_periods": 83934,
+    "n_points_binned": 4321,
+    "period": 3.096947073853958,
+    "sde": 6.828823109060517,
+    "seconds": 2.88,
+    "t0": 2.4458148292200406
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": false,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "true_null",
+    "period_credit": 0.0,
+    "score": 1.0
+   }
+  },
+  "ep_0031": {
+   "pred": {
+    "depth": 0.006457480374217422,
+    "detected": true,
+    "duration": 0.081,
+    "n_periods": 83889,
+    "n_points_binned": 4498,
+    "period": 2.7819230142580813,
+    "sde": 23.10600691687611,
+    "seconds": 3.78,
+    "t0": 1.4468149249200288
+   },
+   "score": {
+    "alias": 1.0,
+    "depth_ok": true,
+    "detected": true,
+    "epoch_ok": true,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "hit",
+    "period_credit": 1.0,
+    "score": 1.0
+   }
+  },
+  "ep_0032": {
+   "pred": {
+    "depth": 0.0011629551505476891,
+    "detected": true,
+    "duration": 0.18,
+    "n_periods": 83870,
+    "n_points_binned": 4320,
+    "period": 22.368379703790236,
+    "sde": 8.303273426125687,
+    "seconds": 2.71,
+    "t0": 6.902314816214646
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0033": {
+   "pred": {
+    "depth": 0.0007711070409368125,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 83505,
+    "n_points_binned": 4447,
+    "period": 18.284646659418534,
+    "sde": 8.925318463943261,
+    "seconds": 5.51,
+    "t0": 6.894814917447468
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": false,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "wrong_period",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0034": {
+   "pred": {
+    "depth": 9.33370703661907e-05,
+    "detected": false,
+    "duration": 0.18,
+    "n_periods": 84020,
+    "n_points_binned": 4367,
+    "period": 1.0008729823429778,
+    "sde": 6.0597502883375824,
+    "seconds": 2.77,
+    "t0": 0.49131484005568443
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": false,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "true_null",
+    "period_credit": 0.0,
+    "score": 1.0
+   }
+  },
+  "ep_0035": {
+   "pred": {
+    "depth": 0.004337441888416744,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 84156,
+    "n_points_binned": 4396,
+    "period": 14.857729560021612,
+    "sde": 13.583750935520838,
+    "seconds": 2.87,
+    "t0": 7.593814850530791
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0036": {
+   "pred": {
+    "depth": 0.0010146178018723153,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 84227,
+    "n_points_binned": 4405,
+    "period": 21.01885644233483,
+    "sde": 11.142222381677898,
+    "seconds": 5.07,
+    "t0": 0.6098148492972116
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": true,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "wrong_period",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0037": {
+   "pred": {
+    "depth": 0.0025904143444691924,
+    "detected": true,
+    "duration": 0.18,
+    "n_periods": 84844,
+    "n_points_binned": 4470,
+    "period": 4.376894378617947,
+    "sde": 16.478769179550707,
+    "seconds": 3.29,
+    "t0": 0.942
+   },
+   "score": {
+    "alias": 1.0,
+    "depth_ok": false,
+    "detected": true,
+    "epoch_ok": true,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "hit",
+    "period_credit": 1.0,
+    "score": 1.0
+   }
+  },
+  "ep_0038": {
+   "pred": {
+    "depth": 0.0033339449577949216,
+    "detected": true,
+    "duration": 0.12,
+    "n_periods": 85871,
+    "n_points_binned": 4382,
+    "period": 2.7439585458672147,
+    "sde": 14.434345226044984,
+    "seconds": 4.94,
+    "t0": 2.687314898499814
+   },
+   "score": {
+    "alias": 1.0,
+    "depth_ok": false,
+    "detected": true,
+    "epoch_ok": true,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "hit",
+    "period_credit": 1.0,
+    "score": 1.0
+   }
+  },
+  "ep_0039": {
+   "pred": {
+    "depth": 0.003112221782914719,
+    "detected": true,
+    "duration": 0.12,
+    "n_periods": 86402,
+    "n_points_binned": 4635,
+    "period": 6.180351666897172,
+    "sde": 19.69804340622018,
+    "seconds": 2.95,
+    "t0": 4.055314917507799
+   },
+   "score": {
+    "alias": 1.0,
+    "depth_ok": true,
+    "detected": true,
+    "epoch_ok": true,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "hit",
+    "period_credit": 1.0,
+    "score": 1.0
+   }
+  },
+  "ep_0040": {
+   "pred": {
+    "depth": 0.0004419047374762373,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 84876,
+    "n_points_binned": 4339,
+    "period": 17.93911094613694,
+    "sde": 8.017338027233913,
+    "seconds": 5.37,
+    "t0": 7.6185
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": true,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "wrong_period",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0041": {
+   "pred": {
+    "depth": 0.003300466103607966,
+    "detected": true,
+    "duration": 0.18,
+    "n_periods": 84789,
+    "n_points_binned": 4329,
+    "period": 2.7061421219877264,
+    "sde": 15.654359422853602,
+    "seconds": 2.76,
+    "t0": 1.01031488461759
+   },
+   "score": {
+    "alias": 1.0,
+    "depth_ok": false,
+    "detected": true,
+    "epoch_ok": true,
+    "event_ok": null,
+    "kind": "transit",
+    "outcome": "hit",
+    "period_credit": 1.0,
+    "score": 1.0
+   }
+  },
+  "ep_0042": {
+   "pred": {
+    "depth": 0.0003403909093801416,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 83836,
+    "n_points_binned": 4359,
+    "period": 0.9455274161338105,
+    "sde": 8.054653245546325,
+    "seconds": 2.88,
+    "t0": 0.4755864051489819
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0043": {
+   "pred": {
+    "depth": 0.0029437014653728205,
+    "detected": true,
+    "duration": 0.18,
+    "n_periods": 83282,
+    "n_points_binned": 4327,
+    "period": 14.690277125650645,
+    "sde": 12.321627084691025,
+    "seconds": 2.89,
+    "t0": 7.265314880014031
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0044": {
+   "pred": {
+    "depth": 0.007489799819979638,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 83543,
+    "n_points_binned": 4565,
+    "period": 22.945329939743583,
+    "sde": 9.200517370756806,
+    "seconds": 2.72,
+    "t0": 13.914814856806379
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0045": {
+   "pred": {
+    "depth": 0.0067904652070101676,
+    "detected": true,
+    "duration": 0.081,
+    "n_periods": 87121,
+    "n_points_binned": 4641,
+    "period": 14.040960983266455,
+    "sde": 11.784632531090024,
+    "seconds": 5.27,
+    "t0": 9.546814899905437
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0046": {
+   "pred": {
+    "depth": 0.0011636006173473385,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 83320,
+    "n_points_binned": 4222,
+    "period": 18.00168599468001,
+    "sde": 8.119357007293255,
+    "seconds": 2.79,
+    "t0": 6.859972156447061
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0047": {
+   "pred": {
+    "depth": 0.00228613107270119,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 84340,
+    "n_points_binned": 4380,
+    "period": 18.206439922621175,
+    "sde": 7.416530123188237,
+    "seconds": 5.05,
+    "t0": 7.197814866365396
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0048": {
+   "pred": {
+    "depth": 0.0006410850041884649,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 83551,
+    "n_points_binned": 4428,
+    "period": 15.489190280197846,
+    "sde": 9.192032113177165,
+    "seconds": 2.84,
+    "t0": 6.888814907616135
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0049": {
+   "pred": {
+    "depth": 0.0017368950095040683,
+    "detected": true,
+    "duration": 0.081,
+    "n_periods": 83845,
+    "n_points_binned": 4203,
+    "period": 14.307150220904633,
+    "sde": 11.59350160021723,
+    "seconds": 5.06,
+    "t0": 8.015657409340749
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0050": {
+   "pred": {
+    "depth": 0.0014296343181289756,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 83545,
+    "n_points_binned": 4465,
+    "period": 15.159175836172368,
+    "sde": 10.552689014543066,
+    "seconds": 2.82,
+    "t0": 6.912814869888476
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0051": {
+   "pred": {
+    "depth": 0.0015973572855660966,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 86667,
+    "n_points_binned": 4487,
+    "period": 12.873291222778326,
+    "sde": 12.427131580945717,
+    "seconds": 3.02,
+    "t0": 12.738814895691748
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0052": {
+   "pred": {
+    "depth": 0.0008971415220162887,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 83968,
+    "n_points_binned": 4322,
+    "period": 13.039737680462972,
+    "sde": 10.59723645504135,
+    "seconds": 5.29,
+    "t0": 10.146814830270127
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0053": {
+   "pred": {
+    "depth": 0.0013383299918393098,
+    "detected": true,
+    "duration": 0.18,
+    "n_periods": 84598,
+    "n_points_binned": 4405,
+    "period": 18.059810082415,
+    "sde": 8.9568137594139,
+    "seconds": 3.04,
+    "t0": 7.136314891292827
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0054": {
+   "pred": {
+    "depth": 0.0003066028481144511,
+    "detected": true,
+    "duration": 0.081,
+    "n_periods": 84260,
+    "n_points_binned": 4398,
+    "period": 22.570087365222438,
+    "sde": 9.93292389062162,
+    "seconds": 3.0,
+    "t0": 6.918814839261696
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0055": {
+   "pred": {
+    "depth": 0.0007223043488278149,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 83635,
+    "n_points_binned": 4483,
+    "period": 17.477817929941864,
+    "sde": 15.277845453012143,
+    "seconds": 3.0,
+    "t0": 8.07981483695067
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0056": {
+   "pred": {
+    "depth": 0.0002819795007610324,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 84465,
+    "n_points_binned": 4386,
+    "period": 0.9685359860709774,
+    "sde": 8.922610592242842,
+    "seconds": 2.79,
+    "t0": 0.6248148802617167
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0057": {
+   "pred": {
+    "depth": 0.005182835359221371,
+    "detected": true,
+    "duration": 0.18,
+    "n_periods": 83523,
+    "n_points_binned": 4423,
+    "period": 14.470711086216749,
+    "sde": 13.846050124963098,
+    "seconds": 4.96,
+    "t0": 7.625314878770146
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0058": {
+   "pred": {
+    "depth": 0.006117464866392993,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 84754,
+    "n_points_binned": 4406,
+    "period": 21.91964001574081,
+    "sde": 7.968587354407311,
+    "seconds": 2.8,
+    "t0": 7.192500000000001
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0059": {
+   "pred": {
+    "depth": 0.00072283866955405,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 83580,
+    "n_points_binned": 4436,
+    "period": 20.55256924393798,
+    "sde": 7.752527518690722,
+    "seconds": 5.24,
+    "t0": 7.197814891706798
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0060": {
+   "pred": {
+    "depth": 0.008052373290016348,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 85043,
+    "n_points_binned": 4468,
+    "period": 21.48810623078028,
+    "sde": 10.954477146453636,
+    "seconds": 2.78,
+    "t0": 15.087814887100206
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0061": {
+   "pred": {
+    "depth": 0.0017898503767646331,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 85134,
+    "n_points_binned": 4369,
+    "period": 12.72638013906973,
+    "sde": 11.224328429548557,
+    "seconds": 5.07,
+    "t0": 12.588814924339164
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0062": {
+   "pred": {
+    "depth": 0.020105297356359565,
+    "detected": true,
+    "duration": 0.12,
+    "n_periods": 84238,
+    "n_points_binned": 4384,
+    "period": 14.269163599330664,
+    "sde": 11.984282602773662,
+    "seconds": 5.3,
+    "t0": 8.036314856852082
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0063": {
+   "pred": {
+    "depth": 0.007068635315522428,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 83926,
+    "n_points_binned": 4460,
+    "period": 0.9163401379340177,
+    "sde": 12.535534358770512,
+    "seconds": 2.64,
+    "t0": 0.15981489203656565
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0064": {
+   "pred": {
+    "depth": 0.0013420415278690612,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 83782,
+    "n_points_binned": 4270,
+    "period": 15.203198522171233,
+    "sde": 8.413722368633216,
+    "seconds": 2.88,
+    "t0": 13.074814822125754
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0065": {
+   "pred": {
+    "depth": 0.0006647975161724986,
+    "detected": false,
+    "duration": 0.051000000000000004,
+    "n_periods": 83934,
+    "n_points_binned": 4313,
+    "period": 5.717189999962306,
+    "sde": 5.8217946427109695,
+    "seconds": 2.89,
+    "t0": 5.061814834213621
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": false,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "true_null",
+    "period_credit": 0.0,
+    "score": 1.0
+   }
+  },
+  "ep_0066": {
+   "pred": {
+    "depth": 0.0015596021250417849,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 83181,
+    "n_points_binned": 4341,
+    "period": 15.724242919393213,
+    "sde": 14.218648859998325,
+    "seconds": 2.78,
+    "t0": 12.250972158690557
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0067": {
+   "pred": {
+    "depth": 0.0037195614421000078,
+    "detected": true,
+    "duration": 0.03,
+    "n_periods": 84371,
+    "n_points_binned": 4394,
+    "period": 15.439262259432072,
+    "sde": 10.565865781163563,
+    "seconds": 4.74,
+    "t0": 12.695314831194176
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0068": {
+   "pred": {
+    "depth": 0.011269461759209053,
+    "detected": true,
+    "duration": 0.18,
+    "n_periods": 83973,
+    "n_points_binned": 4356,
+    "period": 22.206024086354063,
+    "sde": 10.019620845263029,
+    "seconds": 3.6,
+    "t0": 14.276314845821124
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0069": {
+   "pred": {
+    "depth": 0.0002679681726411887,
+    "detected": false,
+    "duration": 0.03,
+    "n_periods": 84484,
+    "n_points_binned": 4395,
+    "period": 1.8678936636363834,
+    "sde": 6.5707399359232666,
+    "seconds": 3.63,
+    "t0": 1.7153148741621904
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": false,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "true_null",
+    "period_credit": 0.0,
+    "score": 1.0
+   }
+  },
+  "ep_0070": {
+   "pred": {
+    "depth": 0.00023851532318972462,
+    "detected": false,
+    "duration": 0.249,
+    "n_periods": 83540,
+    "n_points_binned": 4461,
+    "period": 0.8227174719085499,
+    "sde": 4.07391944609362,
+    "seconds": 4.17,
+    "t0": 0.27981491822554133
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": false,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "true_null",
+    "period_credit": 0.0,
+    "score": 1.0
+   }
+  },
+  "ep_0071": {
+   "pred": {
+    "depth": 0.002554418897367956,
+    "detected": false,
+    "duration": 0.249,
+    "n_periods": 83567,
+    "n_points_binned": 4509,
+    "period": 24.370083390389542,
+    "sde": 6.800316730010739,
+    "seconds": 3.49,
+    "t0": 14.031814865796203
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": false,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "true_null",
+    "period_credit": 0.0,
+    "score": 1.0
+   }
+  },
+  "ep_0072": {
+   "pred": {
+    "depth": 0.06803868216520574,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 83903,
+    "n_points_binned": 4349,
+    "period": 14.706966452173472,
+    "sde": 9.177032905960964,
+    "seconds": 4.93,
+    "t0": 7.710814871889061
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0073": {
+   "pred": {
+    "depth": 0.002198206440893437,
+    "detected": true,
+    "duration": 0.18,
+    "n_periods": 84255,
+    "n_points_binned": 4469,
+    "period": 21.030129705861775,
+    "sde": 7.976502525052173,
+    "seconds": 4.27,
+    "t0": 14.570314821651756
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0074": {
+   "pred": {
+    "depth": 0.0015745129892044177,
+    "detected": false,
+    "duration": 0.249,
+    "n_periods": 84326,
+    "n_points_binned": 4350,
+    "period": 13.878490482779565,
+    "sde": 6.544606880885001,
+    "seconds": 3.92,
+    "t0": 0.708814878858821
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": false,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "true_null",
+    "period_credit": 0.0,
+    "score": 1.0
+   }
+  },
+  "ep_0075": {
+   "pred": {
+    "depth": 0.0008621813647474217,
+    "detected": false,
+    "duration": 0.249,
+    "n_periods": 83555,
+    "n_points_binned": 4592,
+    "period": 21.547928109009,
+    "sde": 4.88558864556129,
+    "seconds": 2.97,
+    "t0": 6.8858148620074004
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": false,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "true_null",
+    "period_credit": 0.0,
+    "score": 1.0
+   }
+  },
+  "ep_0076": {
+   "pred": {
+    "depth": 0.006907800669103195,
+    "detected": true,
+    "duration": 0.18,
+    "n_periods": 85008,
+    "n_points_binned": 4460,
+    "period": 14.067058756373246,
+    "sde": 9.8940838336656,
+    "seconds": 3.47,
+    "t0": 0.09115744377058035
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0077": {
+   "pred": {
+    "depth": 5.0103024968779897e-05,
+    "detected": false,
+    "duration": 0.249,
+    "n_periods": 84370,
+    "n_points_binned": 4402,
+    "period": 0.9648607464020522,
+    "sde": 3.468124417522323,
+    "seconds": 2.71,
+    "t0": 0.2078148620701553
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": false,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "true_null",
+    "period_credit": 0.0,
+    "score": 1.0
+   }
+  },
+  "ep_0078": {
+   "pred": {
+    "depth": 0.002828889613777124,
+    "detected": true,
+    "duration": 0.249,
+    "n_periods": 84762,
+    "n_points_binned": 4478,
+    "period": 0.6024765164460286,
+    "sde": 10.116605721870128,
+    "seconds": 2.71,
+    "t0": 0.18981487530497057
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": true,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "false_alarm",
+    "period_credit": 0.0,
+    "score": 0.0
+   }
+  },
+  "ep_0079": {
+   "pred": {
+    "depth": 0.0006473324135526608,
+    "detected": false,
+    "duration": 0.249,
+    "n_periods": 85101,
+    "n_points_binned": 4466,
+    "period": 0.5273706101488522,
+    "sde": 5.272625701932152,
+    "seconds": 2.84,
+    "t0": 0.3735
+   },
+   "score": {
+    "alias": null,
+    "depth_ok": null,
+    "detected": false,
+    "epoch_ok": false,
+    "event_ok": null,
+    "kind": "null",
+    "outcome": "true_null",
+    "period_credit": 0.0,
+    "score": 1.0
+   }
+  }
+ },
+ "git_commit": "24a3a858eb215c765a2c28c3b0c8ad5e39e9b3db-dirty",
+ "summary": {
+  "by_n_transits": {
+   "1-1": {
+    "completeness": 0.0,
+    "n": 4
+   },
+   "2-2": {
+    "completeness": 1.0,
+    "n": 4
+   },
+   "3-5": {
+    "completeness": 0.6666666666666666,
+    "n": 6
+   },
+   "6-inf": {
+    "completeness": 0.5909090909090909,
+    "n": 22
+   }
+  },
+  "by_snr": {
+   "0-5": {
+    "completeness": 0.0,
+    "n": 1
+   },
+   "10-20": {
+    "completeness": 0.16666666666666666,
+    "n": 6
+   },
+   "20-50": {
+    "completeness": 0.5,
+    "n": 6
+   },
+   "5-7": {
+    "completeness": 0.0,
+    "n": 1
+   },
+   "50-inf": {
+    "completeness": 0.85,
+    "n": 20
+   },
+   "7-10": {
+    "completeness": 0.0,
+    "n": 2
+   }
+  },
+  "completeness_exact": 0.5833333333333334,
+  "completeness_with_aliases": 0.5833333333333334,
+  "false_alarm_rate": 0.7727272727272727,
+  "mean_score": 0.3875,
+  "n_episodes": 80,
+  "n_no_submission": 0,
+  "n_null": 44,
+  "n_transit": 36
+ },
+ "system": "baseline_bls"
+}

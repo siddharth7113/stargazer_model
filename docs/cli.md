@@ -42,7 +42,7 @@ Download and cache the light curves of a targets file.
 |---|---|
 | `--targets` | targets file |
 | `--cache` | cache directory, default `data/cache` |
-| `--product` | `spoc` (default): the 2-minute SPOC light curves; `qlp`: the Quick-Look Pipeline light curves of the Full Frame Images, 200 s cadence, sector 56 on, `sys_rm_flux` with every flagged cadence dropped |
+| `--product` | `spoc` (default): the 2-minute SPOC light curves; `qlp`: the Quick-Look Pipeline light curves of the Full Frame Images, 200 s cadence, sector 56 on, `det_flux` with every flagged cadence dropped |
 
 ### `stargazer build`
 

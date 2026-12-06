@@ -97,7 +97,7 @@ class FakeLightkurve(types.ModuleType):
 
 
 def test_qlp_fetch_reads_the_systematics_removed_flux_of_clean_cadences(tmp_path, monkeypatch):
-    """The FFI product must search QLP at any cadence, read ``sys_rm_flux`` with every flagged cadence
+    """The FFI product must search QLP at any cadence, read ``det_flux`` with every flagged cadence
     dropped, and record the product and the cadence it found, so a set built from it is traceable.
     """
     fake = FakeLightkurve()
@@ -106,5 +106,5 @@ def test_qlp_fetch_reads_the_systematics_removed_flux_of_clean_cadences(tmp_path
     with np.load(cache.fetch(123, 98)) as archive:
         meta = json.loads(str(archive["meta"]))
     assert fake.searches == [{"sector": 98, "author": "QLP"}]
-    assert fake.downloads == [{"flux_column": "sys_rm_flux", "quality_bitmask": 2**31 - 1}]
+    assert fake.downloads == [{"flux_column": "det_flux", "quality_bitmask": 2**31 - 1}]
     assert meta["product"] == "qlp" and meta["exptime_s"] == 200.0 and meta["teff"] == 3500.0
