@@ -29,8 +29,8 @@ action
     message with tool calls.
 reward
     The score of the submitted prediction against the truth, from 0 to 1, given once
-    at the end of the episode. An episode with no submission scores as
-    ``detected=false``.
+    at the end of the episode. An episode with no submission scores 0, as in the
+    benchmark (:meth:`stargazer.types.Prediction.unsubmitted`).
 group
     Several environments of the same episode sampled side by side. The cookbook's
     policy-gradient loss centres each trajectory's reward on its group's mean, so a
@@ -181,7 +181,8 @@ class EpisodeReward:
     The cookbook calls the reward once at the end of the episode with the message
     history. The submission is read from the toolbox and not parsed from the
     messages, so the reward is the score the benchmark would give the same
-    trajectory. With no submission the prediction is ``detected=false``, as in
+    trajectory. With no submission the prediction is
+    :meth:`stargazer.types.Prediction.unsubmitted`, which scores 0, as in
     :class:`stargazer.agent.ToolAgentDetector`. The metrics carry the score, whether
     a submission was made, the call count and the outcome as one-hot numbers, so the
     training log shows false alarms and misses separately from the mean reward.
@@ -196,6 +197,7 @@ class EpisodeReward:
         "event_hit",
         "wrong_period",
         "wrong_event",
+        "no_submission",
     )
 
     def __init__(self, tools: EpisodeTools, truth: dict):
@@ -204,7 +206,7 @@ class EpisodeReward:
 
     async def __call__(self, messages: list[dict]) -> tuple[float, dict[str, float]]:
         """Return the score as the reward and the metrics; ``messages`` is the history, not read."""
-        prediction = self._tools.submission or Prediction(detected=False)
+        prediction = self._tools.submission or Prediction.unsubmitted()
         row = score_episode(prediction, self._truth)
         metrics = {
             "score": float(row["score"]),

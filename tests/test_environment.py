@@ -86,7 +86,8 @@ def test_episode_tools_count_calls_and_keep_the_accepted_submission(episodes):
 
 def test_reward_is_the_benchmark_score_with_the_outcome_as_metrics(episodes):
     """A correct decline of a null scores 1 with ``outcome/true_null`` set; a false alarm scores 0 with
-    ``outcome/false_alarm`` set; no submission scores as ``detected=false``.
+    ``outcome/false_alarm`` set; no submission scores 0 even on a null, so a rollout that breaks off
+    earns less than a decline.
     """
     null_id, _ = _null_and_transit(episodes)
     time, flux, _ = episodes.load(null_id)
@@ -106,7 +107,7 @@ def test_reward_is_the_benchmark_score_with_the_outcome_as_metrics(episodes):
 
     silent = EpisodeTools(time, flux, None, 40)
     reward, metrics = asyncio.run(EpisodeReward(silent, truth)([]))
-    assert reward == 1.0 and metrics["submitted"] == 0.0 and metrics["n_tool_calls"] == 0.0
+    assert reward == 0.0 and metrics["submitted"] == 0.0 and metrics["outcome/no_submission"] == 1.0
 
 
 def test_group_builder_pickles_and_declares_the_tools_through_the_renderer(episodes):

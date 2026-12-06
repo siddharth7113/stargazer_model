@@ -58,7 +58,7 @@ def score_episode(
     dict
         ``kind, detected, period_credit, alias, epoch_ok, event_ok, depth_ok, score,
         outcome``. ``outcome`` is one of ``true_null, false_alarm, miss, hit, alias,
-        wrong_period, event_hit, wrong_event``.
+        wrong_period, event_hit, wrong_event, no_submission``.
 
     Notes
     -----
@@ -78,6 +78,11 @@ def score_episode(
 
     Score: ``period_credit * (0.7 + 0.3 * epoch_ok)``. The weights make a correct
     period with a wrong epoch worth more than an alias with a correct epoch.
+
+    An episode that ended without an answer (:meth:`Prediction.unsubmitted`) has
+    outcome ``no_submission`` and scores 0.0 on every episode, a null included: a
+    decline is an answer, and no answer is not one. Before 2026-12-06 such an episode
+    scored as ``detected=false``; no run on file had one.
 
     An injected episode whose transits all fall in data gaps, or after the end of
     the data, has ``n_transits == 0``. No detector can find it. The scorer treats it
@@ -106,6 +111,9 @@ def score_episode(
         "score": 0.0,
         "outcome": None,
     }
+    if not pred.submitted:
+        row["outcome"] = "no_submission"
+        return row
     if truth["kind"] == "null" or truth.get("n_transits", 1) == 0:
         row["score"] = 0.0 if pred.detected else 1.0
         row["outcome"] = "false_alarm" if pred.detected else "true_null"
@@ -167,9 +175,10 @@ def summarize(rows: dict[str, dict], truth: dict) -> dict:
     -------
     dict
         Mean score, false-alarm rate on nulls, exact and alias-inclusive completeness
-        on injections, and completeness binned by expected SNR and by transit count.
-        Exact completeness counts a hit at the true period and a credited single
-        event on a one-transit episode. Alias-inclusive completeness counts every
+        on injections, completeness binned by expected SNR and by transit count, and
+        ``n_no_submission``, the episodes that ended without an answer. Exact
+        completeness counts a hit at the true period and a credited single event on a
+        one-transit episode. Alias-inclusive completeness counts every
         episode with a score above zero.
     """
 
@@ -182,6 +191,7 @@ def summarize(rows: dict[str, dict], truth: dict) -> dict:
         "n_episodes": len(rows),
         "n_null": len(nulls),
         "n_transit": len(trans),
+        "n_no_submission": sum(row["outcome"] == "no_submission" for row in rows.values()),
         "mean_score": float(np.mean([row["score"] for row in rows.values()])) if rows else None,
         "false_alarm_rate": float(np.mean([row["detected"] for row in nulls])) if nulls else None,
         "completeness_exact": (float(np.mean([_is_exact(row) for row in trans.values()])) if trans else None),

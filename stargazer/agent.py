@@ -77,8 +77,9 @@ You cannot see the data. You see tool results. Follow this procedure:
    holds one dip: a single event, not a period. With two or more events of one parity
    the signal is still a period; the missing parity fell in the gaps.
    secondary_eclipse must say no_secondary; secondary_at_half_phase is a binary.
-4. If the full-orbit fold shows a second dip at phase 0.5, test double_period. If the zoomed
-   fold shows no clear dip, test half_period or the next signal.
+4. If the full-orbit fold shows a second dip at phase 0.5, test half_period: the true period
+   is half. If the zoomed fold shows no clear dip, test double_period or the next signal: half
+   the trial events fall on empty time.
 5. If a signal fails the checks, go to the next one: a strong feature that is not a planet
    still hides weaker signals, and search_signals already removed it for you.
 6. If no periodic signal convinces you, call single_events. A single deep event can be a
@@ -313,7 +314,7 @@ class ToolAgentDetector:
                 break
         else:
             stop = "max_turns"
-        pred = prediction or Prediction(detected=False)
+        pred = prediction or Prediction.unsubmitted()
         pred.extra.update(
             {
                 "stop": stop,
@@ -383,7 +384,7 @@ class ToolAgentDetector:
             rebuilt = (
                 cls.submitted_prediction(coerce_arguments("submit_prediction", accepted[-1]["arguments"]))
                 if accepted
-                else Prediction(detected=False)
+                else Prediction.unsubmitted()
             )
             kept = {key: value for key, value in pred.items() if key not in cls.SUBMISSION_FIELDS}
             preds[episode_id] = {**kept, **rebuilt.to_dict()}

@@ -178,3 +178,26 @@ def test_summarize_counts_zero_transit_injection_as_null():
     gone = {**TRANSIT, "n_transits": 0, "snr": 0.0}
     summary = summarize({"g": score_episode({"detected": False}, gone)}, {"g": gone})
     assert summary["n_null"] == 1 and summary["n_transit"] == 0
+
+
+def test_no_submission_scores_zero_on_a_null():
+    """An episode that ended without an answer scores 0 even on a star with no planet. If it scored as a
+    decline, a training rollout that breaks off would earn the reward of a careful "none".
+    """
+    row = score_episode({"detected": False, "no_submission": True}, NULL)
+    assert row["outcome"] == "no_submission" and row["score"] == 0.0
+
+
+def test_summarize_counts_episodes_without_an_answer():
+    """The summary counts the episodes without an answer, so a results file shows them apart from declines."""
+    truth = {"ep_0000": NULL, "ep_0001": NULL}
+    rows = {
+        "ep_0000": score_episode({"detected": False, "no_submission": True}, NULL),
+        "ep_0001": score_episode({"detected": False}, NULL),
+    }
+    summary = summarize(rows, truth)
+    assert (
+        summary["n_no_submission"] == 1
+        and summary["false_alarm_rate"] == 0.0
+        and summary["mean_score"] == 0.5
+    )

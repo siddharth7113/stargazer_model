@@ -129,7 +129,8 @@ def test_rescore_rebuilds_each_prediction_from_its_accepted_submission():
         rescored.preds["ep_0000"]["reasoning"] == "noise" and rescored.preds["ep_0000"]["stop"] == "submitted"
     )
     assert rescored.rows["ep_0001"]["outcome"] == "hit" and rescored.preds["ep_0001"]["period"] == 3.0
-    assert rescored.rows["ep_0002"]["outcome"] == "miss" and rescored.preds["ep_0002"]["stop"] == "max_turns"
+    assert rescored.rows["ep_0002"]["outcome"] == "no_submission"
+    assert rescored.preds["ep_0002"]["stop"] == "max_turns"
     assert rescored.config["rescored_from"] == "old.json" and rescored.config["period_rtol"] == 0.01
 
 

@@ -2630,3 +2630,69 @@ machine is logged in to the CoreWeave-hosted W&B, entity `university-of-delhi`. 
 first replay under the placeholder project `x` went up by mistake and was deleted with
 the owner's yes; rl1 is at
 https://forge.coreweave.com/wandb/university-of-delhi/stargazer/runs/9bxkbupf.
+
+## 2026-12-06
+
+**An independent audit of the project.** The owner asked for a check, by a model other
+than the one that wrote the code, that the work has not been weakened in a hidden way.
+A Claude Fable 5 agent read the code, the results files and the entries of 2026-11-01
+and 2026-11-14, with a brief that named the checks and no expected answer. It made no
+paid call and changed no file. Every finding below that the LOGBOOK acts on was checked
+again by hand in this session.
+
+Confirmed:
+
+- Every number in the three tables of 2026-11-14 recomputes from the stored
+  predictions and `truth.json`, to the printed digit; a rerun of the scripted detector
+  on s92_v1 gives the same 200 predictions. 355 tests pass and none is skipped.
+- The best case of BLS on s92_v1 is 34.1 percent at no false alarm and SDE 11.1
+  (mean score 0.574), not 31.8 percent at SDE 12: the sweep of
+  `results/calibrate_bls_s92_v1.json` has no threshold between 10 and 12. A sweep in
+  steps of 0.1 (`stargazer.calibrate.threshold_sweep` on
+  `results/baseline_bls_s92_v1.json`) gives 0.0 percent false alarms from 11.1 up. The
+  same fine sweep leaves the rows of s98_v3 (33.3 percent at SDE 14.4) and s98_real_v2
+  (65.7 percent at 2.2 percent, SDE 14.7) as they were. On s92_v1, BLS at its best case
+  is ahead of the scripted detector (32.6) and one planet behind the agent (34.9).
+- s92_v1 is not a clean held-out set for false alarms. The edge margin of 2026-10-31
+  was set with the s92_v1 submissions in the table (6 of its 7 false alarms named), and
+  its false-alarm rate then fell from 7.0 to 0.0 percent "as designed". The completeness
+  of s92_v1 was not a design target.
+- s98_real_v2 is not independent of s98_v3: 35 of its 40 null episodes are on s98_v3
+  hosts, which rl1 trained on (TIC 21505902, one of rl1's two real-set false alarms,
+  has 7 training episodes). The parity sentence came from its ep_0015.
+- The null episodes repeat stars: 58 episodes of 27 distinct stars on s98_v3, 58 of 23
+  on s92_v1, 40 of 24 on s98_real_v2. A false-alarm rate is known to about 4 percent
+  or worse, not 2.
+- Step 4 of the rules prompt had the alias tests in the wrong order (2026-11-14). The
+  audit ran the scripted detector with the prompt's order: no change on s92_v1, one
+  planet fewer on s98_v3.
+- A rollout or an episode that ends without a submission scored as a decline, so it
+  earned 1 on a null star, while the prompt says "zero for ... no submission". In
+  training, a rollout cut off by a parse error then earns the reward of a careful
+  "none". No run on file has such an episode.
+
+Not confirmed: the audit read the prompt's single-event limit (snr about 10) as in
+conflict with the tool's "about 8". The tool says both: about 8 makes an event a
+hypothesis, about 10 lets a lone event be submitted, which is the prompt's rule.
+
+The audit also notes that the claim "the language model adds nothing measurable" rests
+on one model that writes no thinking in 598 of 600 episodes, and on one seed on two of
+the sets. The corrections are written inline in the entry of 2026-11-14.
+
+**Two fixes, a break in the comparison.** The owner decided on 2026-12-06 to fix the
+prompt now. Step 4 now says: a second dip at phase 0.5, test half_period (the true
+period is half); no clear dip in the zoomed fold, test double_period or the next
+signal. The rules prompt hash is `d9b3207d...` (was `a475afde...`). With it, an
+episode that ends without an answer gives `Prediction.unsubmitted()`, which the scorer
+gives 0 on every episode with outcome `no_submission`; results summaries count them as
+`n_no_submission`. The agent, the rescore path, the evaluation's error path and the
+training reward use it. Tests: `test_no_submission_scores_zero_on_a_null`,
+`test_summarize_counts_episodes_without_an_answer`,
+`test_unsubmitted_survives_a_round_trip_through_a_results_file`, and the reward, rescore
+and error tests changed to the new rule. Every rules run on file carries the old hash;
+the reference rows are run again under `results/full_v16alias/`.
+
+**The FFI product.** Of the 43 confirmed hosts of `data/targets_s98_real.json`, MAST
+holds a QLP light curve (200 s cadence, the stellar header) for all 43 and a TESS-SPOC
+FFI light curve for none (lightkurve 2.6.0 search, 2026-12-06). The FFI loader is
+built on QLP first.

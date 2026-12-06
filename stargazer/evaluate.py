@@ -153,7 +153,7 @@ def evaluate(
         except Exception as error:  # a detector failure is a recorded miss, not a lost run
             if not record_errors:
                 raise
-            prediction = Prediction(detected=False, extra={"error": f"{type(error).__name__}: {error}"[:500]})
+            prediction = Prediction.unsubmitted(error=f"{type(error).__name__}: {error}"[:500])
         prediction.extra["seconds"] = round(_time.time() - t_one, 2)
         return prediction
 

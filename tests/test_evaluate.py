@@ -64,7 +64,9 @@ def test_evaluate_progress_callback_sees_each_episode_in_order(episodes):
 
 
 def test_evaluate_records_detector_error_as_none(episodes):
-    """A crash on every second episode becomes a "none" prediction with the error text; the run completes."""
+    """A crash on every second episode becomes an unsubmitted prediction with the error text; the run
+    completes, and the crash is not counted as a decline.
+    """
 
     class Flaky(AlwaysNone):
         calls = 0
@@ -78,7 +80,7 @@ def test_evaluate_records_detector_error_as_none(episodes):
     results = evaluate(Flaky(), episodes)
     assert results.config["errors"] == ["ep_0001", "ep_0003"]
     assert results.preds["ep_0001"]["error"] == "RuntimeError: boom"
-    assert results.preds["ep_0001"]["detected"] is False
+    assert results.preds["ep_0001"]["detected"] is False and results.preds["ep_0001"]["no_submission"]
 
 
 def test_evaluate_can_propagate_errors(episodes):

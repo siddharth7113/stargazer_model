@@ -74,6 +74,7 @@ OUTCOME_TONE = {
     "wrong_event": "warning",
     "miss": "error",
     "false_alarm": "error",
+    "no_submission": "error",
 }
 """Tone of each scorer outcome. The Textual viewer maps a tone to a theme variable."""
 

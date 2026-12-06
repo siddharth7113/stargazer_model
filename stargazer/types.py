@@ -41,6 +41,13 @@ class Prediction:
         Claimed fractional depth. Informational, flagged but not scored.
     extra : dict
         Other values the detector records, for example statistics, timings and reasoning.
+
+    Notes
+    -----
+    A system that ends an episode without an answer, for example an agent that never
+    calls its submit tool or a detector that raises an error, gives
+    :meth:`unsubmitted`. The scorer gives such a prediction zero on every episode,
+    also on a star with no planet: no answer is not the answer "none".
     """
 
     detected: bool
@@ -49,6 +56,27 @@ class Prediction:
     duration: float | None = None
     depth: float | None = None
     extra: dict[str, Any] = field(default_factory=dict)
+
+    @classmethod
+    def unsubmitted(cls, **extra: Any) -> Prediction:
+        """Return the prediction of an episode that ended without an answer.
+
+        Parameters
+        ----------
+        **extra
+            Other values to record, for example the error message.
+
+        Returns
+        -------
+        Prediction
+            ``detected`` False and ``extra["no_submission"]`` True.
+        """
+        return cls(detected=False, extra={"no_submission": True, **extra})
+
+    @property
+    def submitted(self) -> bool:
+        """False for the prediction of an episode that ended without an answer."""
+        return not self.extra.get("no_submission", False)
 
     def to_dict(self) -> dict[str, Any]:
         """Return a dictionary for JSON. The keys of ``extra`` are at the top level."""
