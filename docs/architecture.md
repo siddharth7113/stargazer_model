@@ -30,6 +30,7 @@ classDiagram
     }
     class LightCurveCache {
         +Path root
+        +LightCurveProduct product
         +path(tic, sector) Path
         +has(tic, sector) bool
         +load(tic, sector) LightCurve
@@ -93,7 +94,7 @@ classDiagram
 ```
 stargazer/
   types.py       Prediction and the Detector protocol
-  data.py        LightCurveCache: download and cache TESS 2-minute light curves
+  data.py        LightCurveCache and PRODUCTS: download and cache TESS light curves (SPOC 2-minute, QLP FFI)
   targets.py     select_targets and remove_binaries: host stars with no TOI and no known eclipses
   inject.py      batman transit injection and the truth record
   episodes.py    EpisodeSet and BuildConfig
@@ -120,7 +121,7 @@ docs/            Sphinx documentation with Mermaid diagrams
 
 ```{mermaid}
 flowchart LR
-    MAST[(MAST)] -->|SPOC 120 s| cache[LightCurveCache]
+    MAST[(MAST)] -->|SPOC 120 s or QLP FFI 200 s| cache[LightCurveCache]
     TIC[(TIC)] --> targets[select_targets]
     TOI[(ExoFOP TOI)] -->|exclude| targets
     EB[(TESS EB, Gaia DR3)] -->|exclude| targets

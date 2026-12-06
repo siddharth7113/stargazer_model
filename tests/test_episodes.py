@@ -233,3 +233,12 @@ def test_catalogue_transit_does_not_check_a_planet_with_no_transit_in_the_data(l
     )
     assert record["ephemeris"] == "no_transit" and n_transits == 0
     assert record["t0"] == pytest.approx(40.0, abs=1e-6) and record["depth_snr"] is None
+
+
+def test_config_records_the_light_curve_product(fake_cache, tmp_path):
+    """A set built from 2-minute light curves and one built from FFI light curves must say which they are,
+    because the cadence and the noise differ and the two sets are not interchangeable.
+    """
+    config = _build(fake_cache, tmp_path).config
+    assert config["light_curve_product"]["name"] == "spoc"
+    assert config["light_curve_product"]["flux_column"] == "pdcsap_flux"

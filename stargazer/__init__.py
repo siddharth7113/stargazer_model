@@ -6,8 +6,8 @@ These terms have one meaning throughout the package.
 
 light curve
     A time series of a star's brightness. In this package, a light curve is TESS
-    2-minute data with arrays ``time`` (days), ``flux`` (normalised to a median of
-    one) and ``flux_err``.
+    data, 2-minute or from the Full Frame Images, with arrays ``time`` (days),
+    ``flux`` (normalised to a median of one) and ``flux_err``.
 transit
     A periodic dip in a light curve when a planet crosses the star. Its parameters
     are period, epoch (time of one dip centre), depth and duration.
@@ -35,8 +35,8 @@ results
 
 Public API
 ----------
-LightCurveCache
-    Fetch and load TESS light curves.
+LightCurveCache, LightCurveProduct, PRODUCTS
+    Fetch and load TESS light curves of one product: SPOC 2-minute or QLP FFI.
 select_targets
     Choose host stars with no known signal.
 EpisodeSet, BuildConfig
@@ -59,7 +59,7 @@ __version__ = "0.1.0"
 
 from stargazer.agent import ChatBackend, ToolAgentDetector
 from stargazer.baseline import BLSDetector
-from stargazer.data import LightCurve, LightCurveCache
+from stargazer.data import PRODUCTS, LightCurve, LightCurveCache, LightCurveProduct
 from stargazer.episodes import BuildConfig, EpisodeSet
 from stargazer.evaluate import Results, evaluate
 from stargazer.inject import TransitTruth, inject, make_truth, sample_truth
@@ -69,6 +69,7 @@ from stargazer.targets import load_targets, save_targets, select_targets
 from stargazer.types import Detector, Prediction
 
 __all__ = [
+    "PRODUCTS",
     "BLSDetector",
     "BuildConfig",
     "ChatBackend",
@@ -76,6 +77,7 @@ __all__ = [
     "EpisodeSet",
     "LightCurve",
     "LightCurveCache",
+    "LightCurveProduct",
     "Prediction",
     "Results",
     "ScriptedRulesDetector",

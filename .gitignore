@@ -2,6 +2,7 @@
 __pycache__/
 *.pyc
 data/cache/
+data/cache_ffi/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/

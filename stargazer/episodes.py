@@ -365,6 +365,7 @@ class EpisodeSet:
             },
             "targets_file": str(targets_path) if targets_path else None,
             "targets_sha256": Digest.of_file(targets_path).hex if targets_path else None,
+            "light_curve_product": cache.product.record,
             "n_available_hosts": len(hosts),
             "hosts_skipped_missing_params": skipped,
         }
@@ -471,6 +472,7 @@ class EpisodeSet:
             "git_commit": str(GitState.current()),
             "stargazer_version": __version__,
             "build": {"real": True, "seed": seed, "n_null": n_null, "n_real": len(real_hosts) - len(absent)},
+            "light_curve_product": cache.product.record,
             "absent_ephemerides": absent,
             "targets_file": str(targets_path) if targets_path else None,
             "targets_sha256": Digest.of_file(targets_path).hex if targets_path else None,

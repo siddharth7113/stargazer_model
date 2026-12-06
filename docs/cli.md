@@ -42,6 +42,7 @@ Download and cache the light curves of a targets file.
 |---|---|
 | `--targets` | targets file |
 | `--cache` | cache directory, default `data/cache` |
+| `--product` | `spoc` (default): the 2-minute SPOC light curves; `qlp`: the Quick-Look Pipeline light curves of the Full Frame Images, 200 s cadence, sector 56 on, `sys_rm_flux` with every flagged cadence dropped |
 
 ### `stargazer build`
 
@@ -51,6 +52,7 @@ Inject transits and write an episode set. See {doc}`episode_sets`.
 |---|---|---|
 | `--targets` | required | targets file |
 | `--cache` | `data/cache` | cache directory |
+| `--product` | `spoc` | light curve product, as for `fetch`; recorded in `config.json` as `light_curve_product` |
 | `--out` | required | output directory |
 | `--n` | 200 | number of episodes |
 | `--seed` | 1 | random seed |

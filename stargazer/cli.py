@@ -62,7 +62,7 @@ def cmd_fetch(args: argparse.Namespace) -> None:
     from stargazer.provenance import Manifest
     from stargazer.targets import load_targets
 
-    cache = LightCurveCache(args.cache)
+    cache = LightCurveCache(args.cache, args.product)
     ok, failed = 0, []
     for target in load_targets(args.targets)["targets"]:
         try:
@@ -88,7 +88,7 @@ def cmd_build(args: argparse.Namespace) -> None:
         es = EpisodeSet.build_real(
             load_targets(args.targets),
             load_targets(args.null_targets),
-            LightCurveCache(args.cache),
+            LightCurveCache(args.cache, args.product),
             Path(args.out),
             args.seed,
             args.n_null,
@@ -105,7 +105,11 @@ def cmd_build(args: argparse.Namespace) -> None:
         depth_range=(args.min_depth, args.max_depth),
     )
     es = EpisodeSet.build(
-        load_targets(args.targets), LightCurveCache(args.cache), Path(args.out), cfg, Path(args.targets)
+        load_targets(args.targets),
+        LightCurveCache(args.cache, args.product),
+        Path(args.out),
+        cfg,
+        Path(args.targets),
     )
     print(f"built {len(es)} episodes -> {es.root}\nepisode set hash {es.hash}")
 
@@ -362,6 +366,9 @@ def cmd_verify(args: argparse.Namespace) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     """Construct the argument parser."""
+    from stargazer.data import PRODUCTS
+
+    product_help = "light curve product: spoc (2-minute targets) or qlp (Full Frame Images, sector 56 on)"
     ap = argparse.ArgumentParser(prog="stargazer")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
@@ -399,11 +406,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser = sub.add_parser("fetch", help="download and cache light curves for a targets file")
     parser.add_argument("--targets", required=True)
     parser.add_argument("--cache", default="data/cache")
+    parser.add_argument("--product", default="spoc", choices=sorted(PRODUCTS), help=product_help)
     parser.set_defaults(func=cmd_fetch)
 
     parser = sub.add_parser("build", help="build an injection-recovery episode set")
     parser.add_argument("--targets", required=True)
     parser.add_argument("--cache", default="data/cache")
+    parser.add_argument("--product", default="spoc", choices=sorted(PRODUCTS), help=product_help)
     parser.add_argument("--out", required=True)
     parser.add_argument("--n", type=int, default=200)
     parser.add_argument("--seed", type=int, default=1)
