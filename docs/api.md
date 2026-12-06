@@ -17,6 +17,7 @@ the References sections.
 | {doc}`api/calibrate` | threshold choice from null episodes |
 | {doc}`api/baseline` | the Box Least Squares detector |
 | {doc}`api/scripted` | the rules prompt's procedure as fixed code over the tools |
+| {doc}`api/tracking` | replay a finished training run's metrics into W&B |
 | {doc}`api/tools` | analysis tools for the agent |
 | {doc}`api/agent` | the agent loop and the backend protocol |
 | {doc}`api/backends` | OpenAI-compatible and Tinker backends |

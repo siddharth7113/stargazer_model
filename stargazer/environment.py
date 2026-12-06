@@ -625,6 +625,10 @@ class TrainingRun:
         default for Inkling models skips a failed group and goes on; on 2026-11-01 a
         run whose every group failed at import then ended with exit code 0 and
         three empty steps. True restores the cookbook's default.
+    wandb_project, wandb_name : str or None
+        The Weights & Biases (W&B) project and run name. With a project the cookbook
+        sends every step's metrics to W&B as it writes them to ``metrics.jsonl``; the
+        key is ``WANDB_API_KEY`` in the environment. None logs to the files only.
 
     Notes
     -----
@@ -648,6 +652,8 @@ class TrainingRun:
         save_every: int = 20,
         temperature: float = 1.0,
         tolerate_rollout_errors: bool = False,
+        wandb_project: str | None = None,
+        wandb_name: str | None = None,
     ):
         if max_steps is not None and max_steps > dataset.train_batches:
             raise ValueError(
@@ -665,6 +671,8 @@ class TrainingRun:
         self._save_every = save_every
         self._temperature = temperature
         self._tolerate_rollout_errors = tolerate_rollout_errors
+        self._wandb_project = wandb_project
+        self._wandb_name = wandb_name
 
     @property
     def record(self) -> dict[str, Any]:
@@ -684,6 +692,8 @@ class TrainingRun:
             "save_every": self._save_every,
             "temperature": self._temperature,
             "tolerate_rollout_errors": self._tolerate_rollout_errors,
+            "wandb_project": self._wandb_project,
+            "wandb_name": self._wandb_name,
             "log_path": self._log_path,
             "dataset": self._dataset.record,
         }
@@ -707,6 +717,8 @@ class TrainingRun:
             temperature=self._temperature,
             rollout_error_tolerance=None if self._tolerate_rollout_errors else False,
             termination=TerminationRewardPolicy(zero_reward_on_limit=False),
+            wandb_project=self._wandb_project,
+            wandb_name=self._wandb_name,
         )
 
     def run(self) -> Path:

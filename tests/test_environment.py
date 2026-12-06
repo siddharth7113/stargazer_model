@@ -222,6 +222,19 @@ def test_training_run_refuses_more_steps_than_the_set_has_whole_batches(episodes
         TrainingRun(dataset, log_path="x", learning_rate=1e-5, max_steps=4)
 
 
+def test_training_run_passes_the_wandb_names_to_the_cookbook_and_records_them(episodes):
+    """Check that the W&B project and run name reach the cookbook's config and the run's record.
+
+    The cookbook sends each step's metrics to W&B only if its config names a project. The record names
+    it too, so a reader of ``record.json`` can find the run's graphs.
+    """
+    dataset = EpisodeDatasetBuilder(episode_dir=str(episodes.root), model_name=MODEL, renderer_name=RENDERER)
+    run = TrainingRun(dataset, log_path="x", learning_rate=1e-5, wandb_project="stargazer", wandb_name="rl2")
+    config = run.config()
+    assert (config.wandb_project, config.wandb_name) == ("stargazer", "rl2")
+    assert (run.record["wandb_project"], run.record["wandb_name"]) == ("stargazer", "rl2")
+
+
 def test_environment_carries_the_detectors_caps_on_both_sides_and_grades_a_capped_episode(episodes):
     """The runner's limits and the message environment's cap are the detector's 30 turns and 40 calls, not
     the cookbook's 10-turn preset for Inkling models, and the termination policy leaves a capped episode's

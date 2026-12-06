@@ -33,6 +33,25 @@ def test_baseline_command_selects_the_scripted_rules_detector():
     assert args.detector == "scripted" and args.workers == 8
 
 
+def test_train_command_names_the_wandb_run_after_the_log_directory():
+    """Without a project nothing goes to W&B; with one, the run is named after its log directory unless a
+    name is given, so the W&B run and the directory on disk carry the same name.
+    """
+    base = ["train", "--episodes", "x", "--model", "m", "--renderer", "r", "--learning-rate", "1e-5"]
+    args = build_parser().parse_args([*base, "--log-path", "data/train/rl2"])
+    assert args.wandb_project is None
+    args = build_parser().parse_args([*base, "--log-path", "data/train/rl2", "--wandb-project", "stargazer"])
+    assert args.wandb_project == "stargazer" and args.wandb_name is None
+
+
+def test_track_command_takes_a_log_path_and_a_project():
+    """The replay command needs the run and the project, and names the W&B run after the run by default."""
+    args = build_parser().parse_args(
+        ["track", "--log-path", "results/train/rl1", "--wandb-project", "stargazer"]
+    )
+    assert args.log_path == "results/train/rl1" and args.wandb_name is None
+
+
 def test_show_command_defaults():
     """The trajectory printer uses a 120-column console, shortened results and visible thinking."""
     args = build_parser().parse_args(["show", "--results", "r", "--episode", "ep_0001"])

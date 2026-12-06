@@ -126,7 +126,7 @@ curve as three arrays, so each survey needs only a loader and a target list.
 - [x] Reward shaping decided and recorded (2026-11-01): the first run trains on the plain benchmark score, so the curve and the LOGBOOK table say the same thing; a false-alarm penalty of -1 is ready as `--reward penalised` and goes in when the test-set false-alarm rate rises above its start by more than the seed spread over two evaluations; credit for checks performed is declined (it rewards process, a model can earn it without submitting); a cost per tool call is declined for now (fewer checks mean more false alarms). LOGBOOK 2026-11-01
 - [ ] Training on a mixture of surveys; one survey held out
 - [ ] Training curves and held-out evaluation at matched false-alarm rate against the BLS baseline and the untrained models
-- [ ] Checkpoint saved on Tinker; evaluated through `TinkerBackend(model_path=...)` with the same tools
+- [x] Checkpoint saved on Tinker; evaluated through `TinkerBackend(model_path=...)` with the same tools (rl1 final on s92_v1, s98_real_v2 and s98_v3, LOGBOOK 2026-11-14)
 - [ ] Release: checkpoint, toolbox, episode sets by hash, baseline, logbook
 
 ## Phase 6: Discovery run

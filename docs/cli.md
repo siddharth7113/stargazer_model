@@ -201,10 +201,24 @@ stargazer train --episodes data/episodes/s98_v3 --test-episodes data/episodes/s9
 | `--eval-every`, `--save-every` | 0, 20 | steps between evaluations and between checkpoints; 0 means never, and a run without saving discards the final checkpoint the cookbook writes. With saving on, a pruner beside the loop deletes the training state of every checkpoint but the newest and keeps every sampler checkpoint, so a run stays within the free store (100 GB) |
 | `--seed` | 0 | order of the episodes |
 | `--log-path` | required | directory for the run's `record.json`, the cookbook's `metrics.jsonl`, `config.json` and checkpoints; `data/train/` is not committed |
+| `--wandb-project` | | send each step's metrics to this Weights & Biases (W&B) project; the key is `WANDB_API_KEY` |
+| `--wandb-name` | the log directory's name | W&B run name |
 
 A rollout that raises stops the run, so a run never trains on fewer groups than its
 record says. The checkpoint is evaluated with `stargazer agent --backend tinker
 --model-path tinker://...` on the same tools.
+
+### `stargazer track`
+
+Send the metrics of a finished training run to W&B, for a run that did not log there
+live. See {class}`~stargazer.tracking.MetricsReplay`. The replayed run carries the tag
+`replay` and the run's `record.json` as its config.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--log-path` | required | a log directory, or a prefix under `results/train/` such as `results/train/rl1_inkling_small_s98_v3` |
+| `--wandb-project` | required | W&B project |
+| `--wandb-name` | the run's name | W&B run name |
 
 ## Analysis
 

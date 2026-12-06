@@ -1,0 +1,532 @@
+{
+  "created": "2026-11-14T05:15:28+00:00",
+  "sector": 97,
+  "seed": 1,
+  "n_requested": 60,
+  "n_selected": 40,
+  "cuts": {
+    "tmag_max": 12.0,
+    "teff_range": [
+      3000.0,
+      6500.0
+    ],
+    "radius_max": 1.5
+  },
+  "n_two_minute_in_sector": 13000,
+  "n_excluded_by_toi": 344,
+  "toi_csv": {
+    "url": "https://exofop.ipac.caltech.edu/tess/download_toi.php?sort=toi&output=csv",
+    "sha256": "89285a339fe323f930ca61869c5cb680d94290488a7d17519ef235a9895de5e2",
+    "downloaded": "2026-11-14T05:14:29+00:00",
+    "n_tics": 7835
+  },
+  "binary_catalogues": {
+    "tess_eb": "J/ApJS/258/16/tess-ebs",
+    "gaia_classes": "I/358/vclassre"
+  },
+  "rejected": {
+    "no_params": 127,
+    "tmag": 42,
+    "teff": 19,
+    "radius": 11,
+    "lumclass": 0,
+    "binary": 1
+  },
+  "removed_binaries": [
+    {
+      "tic": 382323697,
+      "evidence": [
+        "tess_eb"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "tic": 408119750,
+      "sector": 97,
+      "tmag": 11.9095,
+      "teff": 4754.0,
+      "radius_rsun": 0.772712,
+      "logg": 4.54513,
+      "mass_msun": 0.764,
+      "lumclass": "DWARF",
+      "ra": 34.9378121208817,
+      "dec": -6.32025001406198
+    },
+    {
+      "tic": 333640820,
+      "sector": 97,
+      "tmag": 11.9291,
+      "teff": 3619.0,
+      "radius_rsun": 0.477127,
+      "logg": 4.75749,
+      "mass_msun": 0.475001,
+      "lumclass": "DWARF",
+      "ra": 13.2916083784651,
+      "dec": -1.1678626789539
+    },
+    {
+      "tic": 88478971,
+      "sector": 97,
+      "tmag": 10.6958,
+      "teff": 5724.72,
+      "radius_rsun": 0.998951,
+      "logg": 4.44843,
+      "mass_msun": 1.022,
+      "lumclass": "DWARF",
+      "ra": 47.0062309993352,
+      "dec": -26.7577620613156
+    },
+    {
+      "tic": 41226271,
+      "sector": 97,
+      "tmag": 9.9426,
+      "teff": 4190.0,
+      "radius_rsun": 0.703698,
+      "logg": 4.56284,
+      "mass_msun": 0.66,
+      "lumclass": "DWARF",
+      "ra": 91.6854438759913,
+      "dec": -70.827691357857
+    },
+    {
+      "tic": 41975369,
+      "sector": 97,
+      "tmag": 11.8656,
+      "teff": 4360.0,
+      "radius_rsun": 0.697234,
+      "logg": 4.58382,
+      "mass_msun": 0.68,
+      "lumclass": "DWARF",
+      "ra": 23.0082907237719,
+      "dec": -39.113990533726
+    },
+    {
+      "tic": 115347396,
+      "sector": 97,
+      "tmag": 11.7741,
+      "teff": 3244.0,
+      "radius_rsun": 0.260943,
+      "logg": 4.97195,
+      "mass_msun": 0.232797,
+      "lumclass": "DWARF",
+      "ra": 27.555206752396,
+      "dec": -37.6977850031122
+    },
+    {
+      "tic": 401912309,
+      "sector": 97,
+      "tmag": 11.8041,
+      "teff": 4306.0,
+      "radius_rsun": 0.660322,
+      "logg": 4.6012,
+      "mass_msun": 0.634807,
+      "lumclass": "DWARF",
+      "ra": 52.5213217585686,
+      "dec": -42.3348434993654
+    },
+    {
+      "tic": 349570838,
+      "sector": 97,
+      "tmag": 10.3311,
+      "teff": 6335.05,
+      "radius_rsun": 1.37897,
+      "logg": 4.25587,
+      "mass_msun": 1.25,
+      "lumclass": "DWARF",
+      "ra": 111.770795409978,
+      "dec": -61.3139848087005
+    },
+    {
+      "tic": 142198856,
+      "sector": 97,
+      "tmag": 10.642,
+      "teff": 4654.0,
+      "radius_rsun": 0.949272,
+      "logg": 4.35252,
+      "mass_msun": 0.74,
+      "lumclass": "DWARF",
+      "ra": 37.9547922522643,
+      "dec": -42.8541010213144
+    },
+    {
+      "tic": 49616420,
+      "sector": 97,
+      "tmag": 11.9985,
+      "teff": 3794.0,
+      "radius_rsun": 0.604122,
+      "logg": 4.64773,
+      "mass_msun": 0.591439,
+      "lumclass": "DWARF",
+      "ra": 37.7003290326943,
+      "dec": -38.5933075253946
+    },
+    {
+      "tic": 167452139,
+      "sector": 97,
+      "tmag": 9.9195,
+      "teff": 4389.0,
+      "radius_rsun": 0.66704,
+      "logg": 4.62861,
+      "mass_msun": 0.69,
+      "lumclass": "DWARF",
+      "ra": 33.3965879610232,
+      "dec": -11.6485362746972
+    },
+    {
+      "tic": 364538560,
+      "sector": 97,
+      "tmag": 11.3229,
+      "teff": 5850.59,
+      "radius_rsun": 1.29139,
+      "logg": 4.24126,
+      "mass_msun": 1.06,
+      "lumclass": "DWARF",
+      "ra": 71.0773159010969,
+      "dec": -74.205836013252
+    },
+    {
+      "tic": 24921603,
+      "sector": 97,
+      "tmag": 6.544,
+      "teff": 6078.56,
+      "radius_rsun": 1.38408,
+      "logg": 4.21265,
+      "mass_msun": 1.14,
+      "lumclass": "DWARF",
+      "ra": 27.5643681508465,
+      "dec": -6.70408958543549
+    },
+    {
+      "tic": 220556639,
+      "sector": 97,
+      "tmag": 11.4982,
+      "teff": 3254.0,
+      "radius_rsun": 0.588476,
+      "logg": 4.66098,
+      "mass_msun": 0.578583,
+      "lumclass": "DWARF",
+      "ra": 44.1961184249198,
+      "dec": -63.7174236926885
+    },
+    {
+      "tic": 166680126,
+      "sector": 97,
+      "tmag": 11.5678,
+      "teff": 3821.0,
+      "radius_rsun": 0.558771,
+      "logg": 4.68638,
+      "mass_msun": 0.553076,
+      "lumclass": "DWARF",
+      "ra": 35.3801397425359,
+      "dec": -53.6565001575275
+    },
+    {
+      "tic": 272433444,
+      "sector": 97,
+      "tmag": 11.5678,
+      "teff": 3490.0,
+      "radius_rsun": 0.369363,
+      "logg": 4.85527,
+      "mass_msun": 0.356537,
+      "lumclass": "DWARF",
+      "ra": 120.431452318317,
+      "dec": -77.7075761337694
+    },
+    {
+      "tic": 278198879,
+      "sector": 97,
+      "tmag": 10.7515,
+      "teff": 6395.0,
+      "radius_rsun": 1.0268,
+      "logg": 4.52231,
+      "mass_msun": 1.28,
+      "lumclass": "DWARF",
+      "ra": 111.157067067814,
+      "dec": -78.6475200434516
+    },
+    {
+      "tic": 55604005,
+      "sector": 97,
+      "tmag": 10.351,
+      "teff": 6400.9,
+      "radius_rsun": 1.42944,
+      "logg": 4.23495,
+      "mass_msun": 1.28,
+      "lumclass": "DWARF",
+      "ra": 73.3528826403916,
+      "dec": -60.5753055883459
+    },
+    {
+      "tic": 453096666,
+      "sector": 97,
+      "tmag": 10.6197,
+      "teff": 5529.0,
+      "radius_rsun": 0.866756,
+      "logg": 4.54905,
+      "mass_msun": 0.97,
+      "lumclass": "DWARF",
+      "ra": 113.913595546952,
+      "dec": -69.5938425792696
+    },
+    {
+      "tic": 122671519,
+      "sector": 97,
+      "tmag": 10.9163,
+      "teff": 3260.0,
+      "radius_rsun": 0.560941,
+      "logg": 4.68452,
+      "mass_msun": 0.55499,
+      "lumclass": "DWARF",
+      "ra": 42.2192008685022,
+      "dec": -34.0735336015184
+    },
+    {
+      "tic": 271808983,
+      "sector": 97,
+      "tmag": 11.7033,
+      "teff": 4937.0,
+      "radius_rsun": 0.776402,
+      "logg": 4.56638,
+      "mass_msun": 0.81,
+      "lumclass": "DWARF",
+      "ra": 112.055864822501,
+      "dec": -73.6612987696919
+    },
+    {
+      "tic": 220409421,
+      "sector": 97,
+      "tmag": 10.8793,
+      "teff": 4784.0,
+      "radius_rsun": 0.745642,
+      "logg": 4.5795,
+      "mass_msun": 0.77,
+      "lumclass": "DWARF",
+      "ra": 70.4697998845717,
+      "dec": -55.1286686567682
+    },
+    {
+      "tic": 382437845,
+      "sector": 97,
+      "tmag": 9.4894,
+      "teff": 6090.0,
+      "radius_rsun": 1.23315,
+      "logg": 4.31294,
+      "mass_msun": 1.14,
+      "lumclass": "DWARF",
+      "ra": 117.232011799382,
+      "dec": -62.7320043340877
+    },
+    {
+      "tic": 269555616,
+      "sector": 97,
+      "tmag": 10.7902,
+      "teff": 5584.0,
+      "radius_rsun": 0.865121,
+      "logg": 4.55779,
+      "mass_msun": 0.986,
+      "lumclass": "DWARF",
+      "ra": 15.4339893182671,
+      "dec": -5.45021470106161
+    },
+    {
+      "tic": 200724225,
+      "sector": 97,
+      "tmag": 10.1336,
+      "teff": 5539.1,
+      "radius_rsun": 0.994388,
+      "logg": 4.42973,
+      "mass_msun": 0.97,
+      "lumclass": "DWARF",
+      "ra": 47.6232039120806,
+      "dec": -52.7521944117727
+    },
+    {
+      "tic": 140579674,
+      "sector": 97,
+      "tmag": 11.1707,
+      "teff": 5119.0,
+      "radius_rsun": 0.774437,
+      "logg": 4.59459,
+      "mass_msun": 0.86,
+      "lumclass": "DWARF",
+      "ra": 68.4058026814781,
+      "dec": -75.6623050474476
+    },
+    {
+      "tic": 165182864,
+      "sector": 97,
+      "tmag": 10.2382,
+      "teff": 5658.5,
+      "radius_rsun": 1.46962,
+      "logg": 4.10366,
+      "mass_msun": 1.0,
+      "lumclass": "DWARF",
+      "ra": 47.3787418962472,
+      "dec": -40.5688800834353
+    },
+    {
+      "tic": 25132265,
+      "sector": 97,
+      "tmag": 9.0391,
+      "teff": 5774.0,
+      "radius_rsun": 1.28517,
+      "logg": 4.23298,
+      "mass_msun": 1.03,
+      "lumclass": "DWARF",
+      "ra": 62.1416993247259,
+      "dec": -68.5121001877275
+    },
+    {
+      "tic": 269486681,
+      "sector": 97,
+      "tmag": 9.03285,
+      "teff": 6449.0,
+      "radius_rsun": 1.29642,
+      "logg": 4.32885,
+      "mass_msun": 1.307,
+      "lumclass": "DWARF",
+      "ra": 13.7065051896955,
+      "dec": -1.55749516392264
+    },
+    {
+      "tic": 328116807,
+      "sector": 97,
+      "tmag": 11.4527,
+      "teff": 3666.0,
+      "radius_rsun": 0.681446,
+      "logg": 4.58426,
+      "mass_msun": 0.650217,
+      "lumclass": "DWARF",
+      "ra": 28.1726993151285,
+      "dec": -4.75356142624074
+    },
+    {
+      "tic": 382246231,
+      "sector": 97,
+      "tmag": 9.6807,
+      "teff": 5797.0,
+      "radius_rsun": 0.961196,
+      "logg": 4.48948,
+      "mass_msun": 1.04,
+      "lumclass": "DWARF",
+      "ra": 82.0190149880069,
+      "dec": -54.3431984200158
+    },
+    {
+      "tic": 272235688,
+      "sector": 97,
+      "tmag": 9.4517,
+      "teff": 5452.0,
+      "radius_rsun": 0.867418,
+      "logg": 4.53933,
+      "mass_msun": 0.95,
+      "lumclass": "DWARF",
+      "ra": 117.412941993106,
+      "dec": -71.9626778517479
+    },
+    {
+      "tic": 129739691,
+      "sector": 97,
+      "tmag": 11.3684,
+      "teff": 4429.0,
+      "radius_rsun": 0.887838,
+      "logg": 4.38025,
+      "mass_msun": 0.69,
+      "lumclass": "DWARF",
+      "ra": 35.1194899020598,
+      "dec": -36.4547022366585
+    },
+    {
+      "tic": 49596029,
+      "sector": 97,
+      "tmag": 11.3456,
+      "teff": 4444.0,
+      "radius_rsun": 1.05397,
+      "logg": 4.23751,
+      "mass_msun": 0.7,
+      "lumclass": "DWARF",
+      "ra": 37.3375226062312,
+      "dec": -39.2295454284473
+    },
+    {
+      "tic": 177385959,
+      "sector": 97,
+      "tmag": 11.4814,
+      "teff": 3279.0,
+      "radius_rsun": 0.302779,
+      "logg": 4.92265,
+      "mass_msun": 0.27979,
+      "lumclass": "DWARF",
+      "ra": 104.304381317812,
+      "dec": -72.725330449979
+    },
+    {
+      "tic": 165191661,
+      "sector": 97,
+      "tmag": 6.541,
+      "teff": 6149.36,
+      "radius_rsun": 1.3341,
+      "logg": 4.25588,
+      "mass_msun": 1.17,
+      "lumclass": "DWARF",
+      "ra": 47.9690774816876,
+      "dec": -39.0232155092646
+    },
+    {
+      "tic": 184240509,
+      "sector": 97,
+      "tmag": 8.3441,
+      "teff": 6417.0,
+      "radius_rsun": 1.31826,
+      "logg": 4.30865,
+      "mass_msun": 1.29,
+      "lumclass": "DWARF",
+      "ra": 29.1496536850973,
+      "dec": -44.8198747311386
+    },
+    {
+      "tic": 146710611,
+      "sector": 97,
+      "tmag": 10.7066,
+      "teff": 5869.0,
+      "radius_rsun": 0.982907,
+      "logg": 4.47835,
+      "mass_msun": 1.06,
+      "lumclass": "DWARF",
+      "ra": 44.2013262097236,
+      "dec": -42.7566594584933
+    },
+    {
+      "tic": 425056845,
+      "sector": 97,
+      "tmag": 10.6881,
+      "teff": 5842.0,
+      "radius_rsun": 0.930248,
+      "logg": 4.52206,
+      "mass_msun": 1.05,
+      "lumclass": "DWARF",
+      "ra": 83.0149382125059,
+      "dec": -71.4269898692652
+    },
+    {
+      "tic": 176931465,
+      "sector": 97,
+      "tmag": 10.98,
+      "teff": 5081.57,
+      "radius_rsun": 0.842121,
+      "logg": 4.51674,
+      "mass_msun": 0.85,
+      "lumclass": "DWARF",
+      "ra": 100.339241702066,
+      "dec": -70.3138143095957
+    }
+  ],
+  "binary_sources": {
+    "eclipsing_binaries": {
+      "path": "data/catalogues/hlsp_tess-ebs_tess_lcf-ffi_s0001-s0026_tess_v1.0_cat.csv",
+      "sha256": "97e81f6c01716a431379ab6bd37d1182b611a485107110e0eba830f817ba7a8f"
+    },
+    "vizier_server": "vizier.cfa.harvard.edu"
+  }
+}

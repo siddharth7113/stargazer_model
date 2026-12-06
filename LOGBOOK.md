@@ -2519,6 +2519,7 @@ case (`results/calibrate_bls_*.json`; the sweep on s98_real_v2 is on hash
 | s92_v1 | scripted rules | 0.0% | 32.6% | 35.7% | 0.575 |
 | s92_v1 | Inkling-Small rules, seed 1 | 0.0% | 34.9% | 35.7% | 0.583 |
 | s92_v1 | BLS at SDE 12 | 0.0% | 31.8% | 31.8% | 0.560 |
+| s92_v1 | BLS at SDE 11.1 (corrected 2026-12-06) | 0.0% | 34.1% | 34.1% | 0.574 |
 | s98_real_v2 | scripted rules | 0.0% | 74.3% | 74.3% | 0.889 |
 | s98_real_v2 | Inkling-Small rules, seed 1, masked refill | 0.0% | 77.1% | 77.1% | 0.901 |
 | s98_real_v2 | BLS at SDE 15 | 2.2% | 65.7% | 65.7% | 0.840 |
@@ -2535,18 +2536,97 @@ Reading.
 - On these three sets the language model adds nothing measurable beyond its procedure.
   The two detectors differ by 1 to 3 planets on each set, in both directions, inside
   the seed spread of the agent. Both decline every null star and both beat the best
-  case of BLS by 1 to 11 points of completeness. The gain over BLS belongs to the tools
+  case of BLS by 1 to 11 points of completeness. [Corrected 2026-12-06: false on s92_v1,
+  where the best case of BLS is 34.1 percent at SDE 11.1, a threshold the coarse sweep
+  skipped; there BLS is ahead of the scripted detector and one planet behind the agent.] The gain over BLS belongs to the tools
   and the procedure, not to the model's judgement.
 - On s98_v3, the set on which the tools were designed, the fixed code is ahead; on the
-  two sets that designed nothing, the agent is ahead by 2.3 and 2.8 points. That is the
+  two sets that designed nothing, the agent is ahead by 2.3 and 2.8 points. [Corrected
+  2026-12-06: neither set is clean. The edge margin of 2026-10-31 was set with the
+  s92_v1 false alarms in view, the parity sentence came from ep_0015 of s98_real_v2,
+  and 35 of the 40 null episodes of s98_real_v2 are on s98_v3 hosts.] That is the
   direction a design-set advantage predicts, and it is too small to separate from
   noise at 129 and 35 planets.
 - The sets cannot measure a small gain of judgement. A difference of 3 planets in 129
   is about one standard error of a binomial at 35 percent, and the 58 to 71 null
   episodes of a set give no false alarm to either detector, so neither rate is known
-  to better than about 2 percent. The larger sets of the next step are the condition
+  to better than about 2 percent. [Corrected 2026-12-06: the 58 null episodes are 27
+  and 23 distinct stars, so about 4 percent or worse.] The larger sets of the next step are the condition
   for any claim about what judgement adds.
 - The decision on the $3,000 RL reserve now depends on two measurements: whether the
   first training run moves the agent above the scripted detector on s92_v1, and how
   the two detectors compare on sets with injected eclipsing binaries, where the
   verdict words alone are least sufficient.
+
+**Phase 5, the first real training run, ended** (05:30 UTC, 25 steps, exit 0;
+`results/train/rl1_inkling_small_s98_v3_record.json` and `_metrics.jsonl`). The final
+checkpoint is `tinker://b6f1633f-6dbb-51f5-8ac6-b2f58477faeb:train:0/sampler_weights/final`;
+the sampler weights of steps 10 and 20 stay, and `CheckpointPruner` deleted their
+training state (`pruned.txt`); the store holds four checkpoints, 39 GB. The test on
+s92_v1 at the training temperature 1.2:
+
+| step | planets found of 129 | false alarms of 71 | mean score |
+|---|---|---|---|
+| 0 | 47 | 0 | 0.590 |
+| 10 | 48 | 2 | 0.583 |
+| 20 | 48 | 1 | 0.585 |
+
+Mixed groups (a star whose eight rollouts disagree, the only source of gradient) were
+0 to 4 of 8 a step, and steps 13, 22 and 23 had none; the entropy rose from 0.29 at
+step 0 to about 0.5.
+
+**The final checkpoint, evaluated** (`results/rl1_eval/run_eval.sh`, 05:33 to 05:46
+UTC, three processes at eight workers; `TinkerBackend` with `model_path`, the rules
+prompt, the model card's sampling (temperature 0.6, top-p 0.95, top-k 20), seed 1;
+estimated $25.30, the Tinker console is the bill). The three-episode check
+(`check_s92_v1_first3.json`, $0.19) showed the checkpoint path as the only config
+difference from the `full_v15parity` rows. Every episode submitted, no errors.
+
+| set | detector | false alarm | completeness | with aliases | mean score |
+|---|---|---|---|---|---|
+| s92_v1 | rl1 final | 0.0% | 35.7% | 36.4% | 0.588 |
+| s92_v1 | Inkling-Small, untrained | 0.0% | 34.9% | 35.7% | 0.583 |
+| s92_v1 | scripted rules | 0.0% | 32.6% | 35.7% | 0.575 |
+| s98_real_v2 | rl1 final | 4.3% | 77.1% | 77.1% | 0.877 |
+| s98_real_v2 | Inkling-Small, untrained, masked refill | 0.0% | 77.1% | 77.1% | 0.901 |
+| s98_real_v2 | scripted rules | 0.0% | 74.3% | 74.3% | 0.889 |
+| s98_v3 (training set) | rl1 final | 5.1% | 37.6% | 40.4% | 0.555 |
+| s98_v3 | Inkling-Small, untrained, seed 1 | 0.0% | 38.3% | 40.4% | 0.573 |
+| s98_v3 | scripted rules | 0.0% | 41.8% | 44.0% | 0.596 |
+
+The five false alarms of the trained model, each against a rule of the prompt:
+TIC 260128333 (the eclipsing binary that hosts TOI-1338, 14.6 days at 56,000 ppm; the
+model's own reasoning says "a stellar companion rather than a planet" and submits);
+TIC 21505902 (17.3 days from one event of each parity on a star with a 10 percent flux
+range, which the rules call not a period); and on s98_v3 one active host,
+TIC 117747153 (flux range 11 percent), in three null episodes, each a lone dip at
+25.82 days submitted as a single event, which the rules call variability.
+
+Reading.
+
+- Twenty-five steps of the plain score did not move completeness: one planet more on
+  s92_v1, none on the real set, one fewer on the training set. They did move the false
+  alarms, on the real set and on the training set itself, and each one breaks a written
+  rule on an active or binary star.
+- The likely mechanism: most mixed groups are planets, where a submission earns 1 or
+  0.5 and a decline 0, so the gradient rewards submitting; null groups were mixed in
+  only a few steps, so little gradient taught declining. The plain score gives a false
+  alarm 0 against 1 for a decline, but that difference acts only in a mixed null group.
+- The switch rule for `--reward penalised` (a test-set false-alarm rate above its start
+  by more than the seed spread over two evaluations) is not met on s92_v1, the set it
+  names: 0, 2, 1 of 71 at temperature 1.2 and 0 at 0.6. The rise shows on the two sets
+  the rule does not read. The rule was written before any run and reads the held-out
+  set only; whether to apply it to these two sets is a decision for the owner.
+- With the scripted-rules result above, the first run gives no evidence that training
+  on s98_v3 adds what the procedure lacks.
+
+**Graphs in Weights & Biases.** `stargazer train --wandb-project` passes the project
+and run name to the cookbook, which sends each step's metrics live; `stargazer track`
+replays a finished run's `metrics.jsonl` with its record as the config and the tag
+`replay` (`stargazer/tracking.py`; tests in `tests/test_tracking.py`, a test each in
+`test_environment.py` and `test_cli.py`; `wandb>=0.19` in the `tinker` extra, 0.31.0
+installed, the cookbook's transformers, huggingface-hub and datasets unchanged). The
+machine is logged in to the CoreWeave-hosted W&B, entity `university-of-delhi`. A
+first replay under the placeholder project `x` went up by mistake and was deleted with
+the owner's yes; rl1 is at
+https://forge.coreweave.com/wandb/university-of-delhi/stargazer/runs/9bxkbupf.
