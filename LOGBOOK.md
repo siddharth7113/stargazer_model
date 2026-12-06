@@ -2696,3 +2696,29 @@ the reference rows are run again under `results/full_v16alias/`.
 holds a QLP light curve (200 s cadence, the stellar header) for all 43 and a TESS-SPOC
 FFI light curve for none (lightkurve 2.6.0 search, 2026-12-06). The FFI loader is
 built on QLP first.
+
+**The reference rows with the fixed prompt** (`results/full_v16alias/run_seeds.sh`, 09:56
+to 10:17 UTC, five processes at eight workers, estimated $48.05 with the three-episode
+check, an upper bound; no errors, no episode without a submission). Inkling-Small, rules
+prompt `d9b3207d...`, frozen toolbox, against `results/full_v15parity/` (`a475afde...`).
+
+| set | seed | false alarm, old to new | completeness, old to new | mean score, old to new | episodes better / worse |
+|---|---|---|---|---|---|
+| s98_v3 | 1 | 0.0 to 0.0% | 38.3 to 38.3% | 0.573 to 0.573 | 2 / 2 |
+| s98_v3 | 2 | 0.0 to 0.0% | 38.3 to 35.5% | 0.573 to 0.552 | 3 / 8 |
+| s98_v3 | 3 | 1.7 to 5.1% | 39.0 to 36.9% | 0.573 to 0.546 | 5 / 10 |
+| s92_v1 | 1 | 0.0 to 0.0% | 34.9 to 37.2% | 0.583 to 0.598 | 4 / 1 |
+| s98_real_v2 | 1 | 0.0 to 2.2% | 74.3 to 77.1% | 0.889 to 0.889 | 1 / 1 |
+
+Reading.
+
+- By the rule of AGENTS.md the fix changes nothing: on s98_v3 the mean of three seeds
+  moves 38.5 to 36.9 percent in completeness and 0.6 to 1.7 percent in false alarms;
+  on s92_v1 completeness moves the other way, up 2.3 points. The prompt stays fixed
+  because the old step 4 was false, as the parity sentence stayed on 2026-11-01.
+- Each new false alarm is one known star. The three of seed 3 are TIC 33831807, the
+  scattered-light ramp at 12.94 days, in three null episodes of the same light curve;
+  the one on the real set is TIC 260128333, the eclipsing binary that hosts TOI-1338,
+  at 14.61 days, the same star rl1 submitted.
+- The rows of `full_v16alias` are the reference rows for the current prompt on these
+  three sets.
