@@ -106,7 +106,6 @@ stargazer/
   agent.py       ToolAgentDetector and the ChatBackend protocol
   backends.py    OpenAICompatibleBackend (OpenRouter, vLLM, Ollama) and TinkerBackend
   environment.py the tier 3 environment on the Tinker cookbook: EpisodeTools, EpisodeReward, EpisodeGroupBuilder, EpisodeDatasetBuilder, TrainingRun
-  tracking.py    MetricsReplay: a finished training run's metrics into Weights & Biases
   calibrate.py   threshold choice from recorded statistics
   compare.py     one table for several results files
   viewer.py      terminal trajectory viewer

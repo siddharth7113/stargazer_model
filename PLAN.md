@@ -183,8 +183,7 @@ First three steps of the next session:
 
 Still open: the 2-minute TIC query returns exactly 13,000 rows for most sectors (a cap
 in the MAST query, not yet confirmed); the Gaia classes of the real hosts; TIC
-55270064's neighbour at 6.7 arcseconds; the small committed episode set for tests;
-whether to keep `stargazer track` (the replay of finished runs into W&B).
+55270064's neighbour at 6.7 arcseconds; the small committed episode set for tests.
 
 ## Open questions
 

@@ -77,10 +77,13 @@ each model.
   its own tool, not in a field of a tool the model calls on every candidate: a
   `variable` word inside `fold` made the model stop searching (LOGBOOK 2026-10-25).
 - Measure a tool change on `s98_v3` with Inkling-Small, the rules prompt and three
-  seeds; confirm it on the held-out set `s92_v1` with one seed. Never design a tool
-  or a prompt from the failures on `s92_v1`. A change counts when it moves the
-  false-alarm rate by more than 3 points or the completeness by more than 1 point on
-  `s98_v3`, and in the same direction on `s92_v1`.
+  seeds; confirm it on the held-out set `real_s90_s100_v1` with one seed. Never
+  design a tool, a prompt or a training choice from the failures on
+  `real_s90_s100_v1`. A change counts when it moves the false-alarm rate by more than
+  3 points or the completeness by more than 1 point on `s98_v3`, and in the same
+  direction on `real_s90_s100_v1`. The held-out set was `s92_v1` until 2026-12-06,
+  when the owner replaced it: its false alarms had set the edge margin (LOGBOOK
+  2026-12-06). `s92_v1` stays a second check of completeness only.
 - The toolbox froze on 2026-10-31. Runs on the small model need no ask (the owner
   reads the console; said on 2026-11-01); say so, with the estimate, before a run on a
   big model (Inkling, Kimi K2.6, Qwen3.5-397B, Nemotron Ultra), and wait for the

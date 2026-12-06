@@ -215,18 +215,6 @@ A rollout that raises stops the run, so a run never trains on fewer groups than 
 record says. The checkpoint is evaluated with `stargazer agent --backend tinker
 --model-path tinker://...` on the same tools.
 
-### `stargazer track`
-
-Send the metrics of a finished training run to W&B, for a run that did not log there
-live. See {class}`~stargazer.tracking.MetricsReplay`. The replayed run carries the tag
-`replay` and the run's `record.json` as its config.
-
-| Option | Default | Meaning |
-|---|---|---|
-| `--log-path` | required | a log directory, or a prefix under `results/train/` such as `results/train/rl1_inkling_small_s98_v3` |
-| `--wandb-project` | required | W&B project |
-| `--wandb-name` | the run's name | W&B run name |
-
 ## Analysis
 
 ### `stargazer calibrate`

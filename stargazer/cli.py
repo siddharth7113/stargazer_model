@@ -623,13 +623,6 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.set_defaults(func=cmd_train)
 
-    parser = sub.add_parser("track", help="replay a finished training run's metrics into a W&B project")
-    parser.add_argument(
-        "--log-path", required=True, help="a log directory, or a results/train/ record prefix"
-    )
-    parser.add_argument("--wandb-project", required=True)
-    parser.add_argument("--wandb-name", default=None, help="W&B run name; default is the run's name")
-    parser.set_defaults(func=cmd_track)
     return ap
 
 
@@ -667,15 +660,6 @@ def cmd_train(args: argparse.Namespace) -> None:
     print(json.dumps(run.record, indent=1, sort_keys=True))
     log_dir = run.run()
     print(f"training finished; metrics and checkpoints under {log_dir}")
-
-
-def cmd_track(args: argparse.Namespace) -> None:
-    """Replay the metrics of a finished training run into W&B and print the run's address."""
-    from stargazer.tracking import MetricsReplay
-
-    replay = MetricsReplay.from_path(Path(args.log_path))
-    url = replay.send(args.wandb_project, args.wandb_name)
-    print(f"replayed {replay.n_steps} steps of {replay.name} -> {url}")
 
 
 def main(argv: list[str] | None = None) -> None:

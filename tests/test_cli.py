@@ -44,14 +44,6 @@ def test_train_command_names_the_wandb_run_after_the_log_directory():
     assert args.wandb_project == "stargazer" and args.wandb_name is None
 
 
-def test_track_command_takes_a_log_path_and_a_project():
-    """The replay command needs the run and the project, and names the W&B run after the run by default."""
-    args = build_parser().parse_args(
-        ["track", "--log-path", "results/train/rl1", "--wandb-project", "stargazer"]
-    )
-    assert args.log_path == "results/train/rl1" and args.wandb_name is None
-
-
 def test_show_command_defaults():
     """The trajectory printer uses a 120-column console, shortened results and visible thinking."""
     args = build_parser().parse_args(["show", "--results", "r", "--episode", "ep_0001"])
