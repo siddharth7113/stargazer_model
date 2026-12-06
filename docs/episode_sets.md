@@ -173,7 +173,12 @@ ephemeris; the TOI entry, its alert date included, is written into each target a
 `planet`. `stargazer build --real --targets REAL --null-targets NULLS --n-null N`
 writes one transit episode for each cached host with no injection and the truth from
 the catalogue (period, epoch moved into the window, duration, depth), then `N` null
-episodes drawn from a targets file of hosts with no TOI. `stargazer context
+episodes drawn from a targets file of hosts with no TOI. Both options take several
+files, for a set over many sectors, and a star counts once across them. From
+2026-12-06 each null star is used once (`--null-draw distinct`; the earlier sets drew
+with replacement, so their false-alarm rates count some stars several times), and
+`--exclude-sets` leaves out every star of the named sets, so a held-out set shares no
+star with a training set; `config.json` names the excluded sets by hash. `stargazer context
 --mask-tois` writes the catalogue context without the hosts' own TOI entries, so
 `ephemeris_match` cannot return the answer; the source record says `masked`, and the
 TOI list is not downloaded. The eclipsing-binary entries can come from a copy of the

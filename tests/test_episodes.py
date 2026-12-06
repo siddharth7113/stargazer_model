@@ -1,6 +1,7 @@
 """Unit tests for stargazer.episodes: building, reading and verifying an episode set on a fake cache."""
 
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -153,9 +154,9 @@ def test_build_real_writes_catalogue_truth_and_the_flux_as_observed(fake_cache, 
     }
     real = {"real": True, "targets": [host], "toi_csv": {"sha256": "abc"}}
     nulls = {"targets": targets["targets"][1:]}
-    episodes = EpisodeSet.build_real(real, nulls, cache, tmp_path / "real", seed=1, n_null=3)
+    episodes = EpisodeSet.build_real(real, nulls, cache, tmp_path / "real", seed=1, n_null=2)
     truth = episodes.truth
-    assert len(episodes) == 4 and truth["ep_0000"]["kind"] == "transit"
+    assert len(episodes) == 3 and truth["ep_0000"]["kind"] == "transit"
     transit = truth["ep_0000"]["transit"]
     assert transit["period"] == 3.0 and transit["t0"] == pytest.approx(1.0) and transit["source"] == "toi"
     assert transit["duration"] == pytest.approx(0.1) and transit["depth"] == pytest.approx(1e-4)
@@ -163,8 +164,8 @@ def test_build_real_writes_catalogue_truth_and_the_flux_as_observed(fake_cache, 
     assert transit["ephemeris"] == "confirmed" and episodes.config["absent_ephemerides"] == []
     _, flux, _ = episodes.load("ep_0000")
     assert np.allclose(flux, lc.flux)
-    assert all(truth[f"ep_000{index}"]["kind"] == "null" for index in (1, 2, 3))
-    assert all(truth[f"ep_000{index}"]["tic"] != host["tic"] for index in (1, 2, 3))
+    assert all(truth[f"ep_000{index}"]["kind"] == "null" for index in (1, 2))
+    assert all(truth[f"ep_000{index}"]["tic"] != host["tic"] for index in (1, 2))
     assert episodes.config["build"]["real"] is True
 
 
@@ -242,3 +243,66 @@ def test_config_records_the_light_curve_product(fake_cache, tmp_path):
     config = _build(fake_cache, tmp_path).config
     assert config["light_curve_product"]["name"] == "spoc"
     assert config["light_curve_product"]["flux_column"] == "pdcsap_flux"
+
+
+def _real_and_nulls(fake_cache):
+    """The first synthetic host with a faint TOI entry as the real target; the other two as null targets."""
+    cache, targets, _ = fake_cache
+    host = dict(targets["targets"][0])
+    start = float(cache.load(host["tic"], host["sector"]).time.min())
+    host["planet"] = {
+        "toi": "100.01",
+        "period": 3.0,
+        "epoch_bjd": start + BTJD_OFFSET - 5.0,
+        "duration_hours": 2.4,
+        "depth_ppm": 100.0,
+        "disposition": "CP",
+        "alerted": "2019-06-01",
+    }
+    return {"real": True, "targets": [host, dict(host)]}, {"targets": targets["targets"][1:]}
+
+
+def test_build_real_draws_each_null_star_once(fake_cache, tmp_path):
+    """Null episodes on distinct stars, so a false-alarm rate does not count one star several times, and a
+    host listed twice gives one episode.
+    """
+    real, nulls = _real_and_nulls(fake_cache)
+    episodes = EpisodeSet.build_real(real, nulls, fake_cache[0], tmp_path / "real", seed=1, n_null=2)
+    null_tics = [record["tic"] for record in episodes.truth.values() if record["kind"] == "null"]
+    assert len(episodes) == 3 and sorted(null_tics) == [1001, 1002]
+    assert (
+        episodes.config["build"]["n_null_stars"] == 2 and episodes.config["build"]["null_draw"] == "distinct"
+    )
+
+
+def test_build_real_refuses_more_distinct_nulls_than_stars(fake_cache, tmp_path):
+    """Asking for three distinct null stars out of two must fail, not repeat a star in silence."""
+    real, nulls = _real_and_nulls(fake_cache)
+    with pytest.raises(ValueError):
+        EpisodeSet.build_real(real, nulls, fake_cache[0], tmp_path / "real", seed=1, n_null=3)
+
+
+class TrainingSetStub:
+    """The three attributes of an episode set that the exclusion reads: truth, root and hash."""
+
+    truth = {"ep_0000": {"tic": 1001}}
+    root = Path("train")
+    hash = "f" * 64
+
+
+def test_build_real_leaves_out_the_stars_of_an_excluded_set(fake_cache, tmp_path):
+    """A held-out set must share no star with the training set; the excluded star never appears and the
+    config names the excluded set by its hash.
+    """
+    real, nulls = _real_and_nulls(fake_cache)
+    episodes = EpisodeSet.build_real(
+        real,
+        nulls,
+        fake_cache[0],
+        tmp_path / "real",
+        seed=1,
+        n_null=1,
+        exclude_sets=[TrainingSetStub()],
+    )
+    assert {record["tic"] for record in episodes.truth.values()} == {1000, 1002}
+    assert episodes.config["excluded_sets"][0]["hash"] == "f" * 64

@@ -85,18 +85,28 @@ def cmd_build(args: argparse.Namespace) -> None:
     from stargazer.targets import load_targets
 
     if args.real:
+        real_files = [load_targets(file) for file in args.targets]
+        null_files = [load_targets(file) for file in args.null_targets]
         es = EpisodeSet.build_real(
-            load_targets(args.targets),
-            load_targets(args.null_targets),
+            {
+                "real": True,
+                "targets": [target for loaded in real_files for target in loaded["targets"]],
+                "toi_csv": [loaded.get("toi_csv") for loaded in real_files],
+            },
+            {"targets": [target for loaded in null_files for target in loaded["targets"]]},
             LightCurveCache(args.cache, args.product),
             Path(args.out),
             args.seed,
             args.n_null,
-            Path(args.targets),
-            Path(args.null_targets),
+            [Path(file) for file in args.targets],
+            [Path(file) for file in args.null_targets],
+            [EpisodeSet(Path(root)) for root in args.exclude_sets],
+            args.null_draw,
         )
         print(f"built {len(es)} episodes -> {es.root}\nepisode set hash {es.hash}")
         return
+    if len(args.targets) != 1:
+        raise SystemExit("an injection set takes one targets file")
     cfg = BuildConfig(
         n_episodes=args.n,
         seed=args.seed,
@@ -105,11 +115,11 @@ def cmd_build(args: argparse.Namespace) -> None:
         depth_range=(args.min_depth, args.max_depth),
     )
     es = EpisodeSet.build(
-        load_targets(args.targets),
+        load_targets(args.targets[0]),
         LightCurveCache(args.cache, args.product),
         Path(args.out),
         cfg,
-        Path(args.targets),
+        Path(args.targets[0]),
     )
     print(f"built {len(es)} episodes -> {es.root}\nepisode set hash {es.hash}")
 
@@ -410,7 +420,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.set_defaults(func=cmd_fetch)
 
     parser = sub.add_parser("build", help="build an injection-recovery episode set")
-    parser.add_argument("--targets", required=True)
+    parser.add_argument(
+        "--targets", required=True, nargs="+", help="a targets file; with --real, one or more"
+    )
     parser.add_argument("--cache", default="data/cache")
     parser.add_argument("--product", default="spoc", choices=sorted(PRODUCTS), help=product_help)
     parser.add_argument("--out", required=True)
@@ -423,9 +435,21 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--max-depth", type=float, default=1e-2)
     parser.add_argument("--real", action="store_true", help="real planets: catalogue truth, no injection")
     parser.add_argument(
-        "--null-targets", default=None, help="with --real: a targets file of hosts with no TOI"
+        "--null-targets", nargs="+", default=[], help="with --real: targets files of hosts with no TOI"
     )
     parser.add_argument("--n-null", type=int, default=60, help="with --real: number of null episodes")
+    parser.add_argument(
+        "--exclude-sets",
+        nargs="*",
+        default=[],
+        help="with --real: episode sets whose stars are left out, for example a training set",
+    )
+    parser.add_argument(
+        "--null-draw",
+        choices=["distinct", "replace"],
+        default="distinct",
+        help="with --real: each null star once (default), or with replacement as before 2026-12-06",
+    )
     parser.set_defaults(func=cmd_build)
 
     parser = sub.add_parser("context", help="fetch catalogue rows for the hosts of an episode set")

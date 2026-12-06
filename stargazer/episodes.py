@@ -9,7 +9,7 @@ reads the truth file.
 from __future__ import annotations
 
 import json
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -373,6 +373,11 @@ class EpisodeSet:
         Manifest.of_directory(out_dir).write(out_dir)
         return cls(out_dir)
 
+    NULL_DRAWS = {"distinct": False, "replace": True}
+    """How :meth:`build_real` draws its null stars: ``distinct`` uses each star once
+    (the default from 2026-12-06), ``replace`` draws with replacement, as every set
+    before that date did. The value is the ``replace`` argument of the draw."""
+
     @classmethod
     def build_real(
         cls,
@@ -382,19 +387,21 @@ class EpisodeSet:
         out_dir: Path,
         seed: int,
         n_null: int,
-        targets_path: Path | None = None,
-        null_targets_path: Path | None = None,
+        targets_paths: Sequence[Path] = (),
+        null_targets_paths: Sequence[Path] = (),
+        exclude_sets: Sequence[EpisodeSet] = (),
+        null_draw: str = "distinct",
     ) -> EpisodeSet:
         """Build an episode set of real planets: catalogue truth, no injection.
 
         Parameters
         ----------
         targets : dict
-            Output of :func:`stargazer.targets.select_real_targets`; each target
-            carries a ``planet`` entry.
+            Output of :func:`stargazer.targets.select_real_targets`, or the targets of
+            several such files in one list; each target carries a ``planet`` entry.
         null_targets : dict
-            A targets file of hosts with no TOI, from :func:`stargazer.targets.select_targets`,
-            for the null episodes.
+            The hosts with no TOI, from :func:`stargazer.targets.select_targets`, for
+            the null episodes.
         cache : LightCurveCache
             Must already contain the light curves of both files.
         out_dir : Path
@@ -402,31 +409,54 @@ class EpisodeSet:
             Seed of the draw of the null hosts.
         n_null : int
             Number of null episodes.
-        targets_path, null_targets_path : Path, optional
-            Recorded with their hashes in ``config.json``.
+        targets_paths, null_targets_paths : sequence of Path
+            The files of ``targets`` and ``null_targets``, recorded with their hashes
+            in ``config.json``.
+        exclude_sets : sequence of EpisodeSet
+            Sets whose stars must not appear, for example a training set. Every star
+            of their truth is left out of both the real hosts and the null hosts.
+        null_draw : str
+            A key of :data:`NULL_DRAWS`.
+
+        Raises
+        ------
+        RuntimeError
+            If no real host or no null host is cached.
+        ValueError
+            If ``null_draw`` is ``distinct`` and fewer than ``n_null`` null stars are
+            available.
 
         Notes
         -----
-        One transit episode is written for each cached real host, in the order of
-        the targets file, with the flux as observed and the truth from the TOI entry
-        through :func:`catalogue_transit`. Then ``n_null`` null episodes are drawn
-        with replacement from the cached null hosts. A host whose planet has no
-        transit in the sector keeps ``n_transits`` 0 and is scored as a null, as an
-        injection with no transit is. A host whose catalogue ephemeris the data do
-        not show (``absent`` from :func:`catalogue_transit`) is left out and listed
-        in ``config.json`` under ``absent_ephemerides``. The context of such a set
-        must be written with the TOI entries masked.
+        A star counts once: a host listed in several sectors keeps its first entry,
+        and a null star that is also a real host is left out. One transit episode is
+        written for each cached real host, in the order of the targets, with the flux
+        as observed and the truth from the TOI entry through :func:`catalogue_transit`.
+        Then ``n_null`` null episodes are drawn from the cached null hosts. With
+        repeated null stars a false-alarm rate counts one star several times, so its
+        error is larger than the episode count says (audit of 2026-12-06). A host
+        whose planet has no transit in the sector keeps ``n_transits`` 0 and is scored
+        as a null, as an injection with no transit is. A host whose catalogue
+        ephemeris the data do not show (``absent`` from :func:`catalogue_transit`) is
+        left out and listed in ``config.json`` under ``absent_ephemerides``. The
+        context of such a set must be written with the TOI entries masked.
         """
+        if null_draw not in cls.NULL_DRAWS:
+            raise KeyError(f"unknown null draw {null_draw!r}; known: {sorted(cls.NULL_DRAWS)}")
         rng = np.random.default_rng(seed)
         out_dir = Path(out_dir)
         ep_dir = out_dir / "episodes"
         ep_dir.mkdir(parents=True, exist_ok=True)
-        real_hosts = [target for target in targets["targets"] if cache.has(target["tic"], target["sector"])]
-        null_hosts = [
-            target for target in null_targets["targets"] if cache.has(target["tic"], target["sector"])
-        ]
+        excluded = {record["tic"] for episodes in exclude_sets for record in episodes.truth.values()}
+        real_hosts = cls._distinct_cached(targets["targets"], cache, excluded)
+        null_hosts = cls._distinct_cached(
+            null_targets["targets"], cache, excluded | {star["tic"] for star in real_hosts}
+        )
         if not real_hosts or not null_hosts:
             raise RuntimeError("no cached light curves for the real hosts or the null hosts; run fetch first")
+        replace = cls.NULL_DRAWS[null_draw]
+        if not replace and n_null > len(null_hosts):
+            raise ValueError(f"{n_null} distinct null stars asked for, {len(null_hosts)} available")
         truth = {}
         index = 0
         absent = []
@@ -451,8 +481,8 @@ class EpisodeSet:
             }
             cls._write_episode(ep_dir, f"ep_{index:04d}", lc, t_offset)
             index += 1
-        for _ in range(n_null):
-            star = null_hosts[int(rng.integers(len(null_hosts)))]
+        for draw in rng.choice(len(null_hosts), size=n_null, replace=replace):
+            star = null_hosts[int(draw)]
             lc = cache.load(star["tic"], star["sector"])
             t_offset = float(lc.time.min())
             truth[f"ep_{index:04d}"] = {
@@ -471,18 +501,41 @@ class EpisodeSet:
             "created": utc_timestamp(),
             "git_commit": str(GitState.current()),
             "stargazer_version": __version__,
-            "build": {"real": True, "seed": seed, "n_null": n_null, "n_real": len(real_hosts) - len(absent)},
+            "build": {
+                "real": True,
+                "seed": seed,
+                "n_null": n_null,
+                "n_real": len(real_hosts) - len(absent),
+                "null_draw": null_draw,
+                "n_null_stars": len({truth[ep]["tic"] for ep in truth if truth[ep]["kind"] == "null"}),
+            },
             "light_curve_product": cache.product.record,
             "absent_ephemerides": absent,
-            "targets_file": str(targets_path) if targets_path else None,
-            "targets_sha256": Digest.of_file(targets_path).hex if targets_path else None,
-            "null_targets_file": str(null_targets_path) if null_targets_path else None,
-            "null_targets_sha256": Digest.of_file(null_targets_path).hex if null_targets_path else None,
+            "targets_files": [
+                {"file": str(path), "sha256": Digest.of_file(path).hex} for path in targets_paths
+            ],
+            "null_targets_files": [
+                {"file": str(path), "sha256": Digest.of_file(path).hex} for path in null_targets_paths
+            ],
+            "excluded_sets": [
+                {"root": str(episodes.root), "hash": episodes.hash} for episodes in exclude_sets
+            ],
+            "n_excluded_stars": len(excluded),
             "toi_csv": targets.get("toi_csv"),
         }
         (out_dir / "config.json").write_text(json.dumps(config, indent=2))
         Manifest.of_directory(out_dir).write(out_dir)
         return cls(out_dir)
+
+    @staticmethod
+    def _distinct_cached(targets: list[dict], cache: LightCurveCache, excluded: set[int]) -> list[dict]:
+        """Return the cached targets in order, each star once (its first entry), without ``excluded``."""
+        kept, seen = [], set(excluded)
+        for target in targets:
+            if target["tic"] not in seen and cache.has(target["tic"], target["sector"]):
+                kept.append(target)
+                seen.add(target["tic"])
+        return kept
 
     @staticmethod
     def _write_episode(ep_dir: Path, ep_id: str, lc, t_offset: float) -> None:

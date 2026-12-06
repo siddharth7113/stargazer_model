@@ -59,6 +59,11 @@ Inject transits and write an episode set. See {doc}`episode_sets`.
 | `--null-frac` | 0.3 | fraction of null episodes |
 | `--min-period`, `--max-period` | 0.5, 20.0 | period range in days |
 | `--min-depth`, `--max-depth` | 1e-4, 1e-2 | depth range |
+| `--real` | off | real planets: catalogue truth, no injection; `--targets` then takes one or more files |
+| `--null-targets` | | with `--real`: one or more targets files of hosts with no TOI |
+| `--n-null` | 60 | with `--real`: number of null episodes |
+| `--null-draw` | `distinct` | with `--real`: each null star once, or `replace` as before 2026-12-06 |
+| `--exclude-sets` | | with `--real`: episode sets whose stars are left out, for example the training set |
 
 ### `stargazer context`
 
