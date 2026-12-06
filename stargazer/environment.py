@@ -242,8 +242,10 @@ class PenalisedEpisodeReward(EpisodeReward):
     gradient on a null star is stronger than the gradient on a missed planet. It is
     the reward to switch to when the test-set false-alarm rate rises during training
     (the rule of 2026-11-01: above its starting value by more than the seed spread
-    over two evaluations), and not before, since it moves the objective away from
-    the number the LOGBOOK reports. ``metrics["score"]`` keeps the plain score.
+    over two evaluations), since it moves the objective away from the number the
+    LOGBOOK reports. ``metrics["score"]`` keeps the plain score. The owner chose it
+    for the second run on 2026-12-06 without that rule: the first run's false alarms
+    rose on the real-planet set and on its own training set, not on s92_v1.
     """
 
     def __init__(self, tools: EpisodeTools, truth: dict, false_alarm_reward: float = -1.0):
